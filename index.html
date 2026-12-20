@@ -1,0 +1,222 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delical nắp xanh - Vòng quay may mắn, nhận quà | Thành An</title>
+<link rel="preload" href="fonts/Montserrat-Black.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:M;font-weight:900;font-display:swap;src:url(fonts/Montserrat-Black.ttf)}
+@font-face{font-family:M;font-weight:800;font-display:swap;src:url(fonts/Montserrat-ExtraBold.ttf)}
+@font-face{font-family:M;font-weight:700;font-display:swap;src:url(fonts/Montserrat-Bold.ttf)}
+@font-face{font-family:M;font-weight:600;font-display:swap;src:url(fonts/Montserrat-SemiBold.ttf)}
+@font-face{font-family:M;font-weight:500;font-display:swap;src:url(fonts/Montserrat-Medium.ttf)}
+:root{--n:#2E307B;--rb:#000577;--r:#DB002F;--y:#FFF46F;--l:#CBD73C;--b:#2E307B;--bd:#000577;--g:#000577;--o:#FFF46F}
+*{box-sizing:border-box}body{margin:0;font-family:M,system-ui,sans-serif;font-weight:500;color:#000577;line-height:1.5;background:#1d2062}
+.col{max-width:520px;margin:auto;background:var(--n);box-shadow:0 0 40px rgba(0,0,0,.35);overflow:hidden}
+.dk{position:relative;overflow:hidden}.dk>*{position:relative;z-index:1}
+.dD{position:absolute!important;z-index:0!important;font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:14px #3A40A2;pointer-events:none;user-select:none}
+.dot{position:absolute!important;z-index:0!important;border-radius:50%}
+/* hero */
+.hero{padding:14px 18px 6px;text-align:center;color:#fff}
+.lgc{display:block;height:30px;margin:0 auto 14px}
+.hero .seal{position:absolute;right:4px;top:34px;width:104px;transform:rotate(8deg);z-index:4}
+.hero h1{margin:4px 0 0;font-weight:900;font-size:42px;line-height:1.02;text-transform:uppercase;text-align:left;padding-left:4px}
+.hero h1 .bx{display:inline-block;margin-top:10px;font-size:19px}
+.vn{text-align:left;margin:8px 0 0 8px;font-weight:600;font-size:13px;color:#dfe1ff}
+.bx{position:relative;background:var(--y);color:var(--rb);border:3px solid var(--rb);border-radius:12px;padding:3px 14px 5px;box-shadow:0 0 0 3px var(--y)}
+.bx .bow{position:absolute;left:-20px;top:-20px;width:44px;transform:rotate(-14deg)}
+.hero .lead{margin:12px 4px 0;font-size:14px;color:#e7e9ff;text-align:left}
+.stage{position:relative;height:330px;margin-top:6px}
+.stage .glow{position:absolute;left:8%;right:8%;bottom:4px;height:60px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.35),rgba(255,255,255,0) 70%)}
+.stage img.p{position:absolute;bottom:14px;filter:drop-shadow(0 18px 18px rgba(0,0,20,.45))}
+.spec{position:absolute;left:0;top:14px;width:104px;height:104px;border-radius:50%;background:var(--l);color:var(--rb);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:15px;line-height:1.1;text-transform:uppercase;transform:rotate(-8deg);z-index:3;box-shadow:0 6px 14px rgba(0,0,20,.35)}
+.spec b{font-size:24px}
+.btn{display:block;width:fit-content;margin:14px auto;background:var(--y);color:var(--rb);font-weight:900;padding:13px 30px;border-radius:40px;text-decoration:none;border:3px solid var(--rb);box-shadow:0 0 0 3px var(--y),0 10px 18px rgba(0,0,20,.35);font-size:18px;cursor:pointer;text-transform:uppercase;font-family:inherit;animation:p 1.6s infinite}
+.btn.o{background:var(--y);color:var(--rb)}
+@keyframes p{50%{transform:scale(1.05)}}
+/* trust */
+.trust{background:#fff;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:16px 4px 14px;font-size:11.5px;font-weight:800;color:var(--rb);line-height:1.25;border-radius:22px 22px 0 0}
+.ic{display:flex;width:48px;height:48px;margin:0 auto 6px;border-radius:50%;background:var(--n);align-items:center;justify-content:center}.ic svg{width:26px;height:26px}
+.trust div:nth-child(2) .ic{background:var(--r)}.trust div:nth-child(3) .ic{background:#000577}.trust div:nth-child(4) .ic{background:var(--r)}
+/* giay to */
+.gt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.gt a{display:block;background:#fff;border:3px solid var(--rb);border-radius:16px;padding:8px;text-decoration:none;color:var(--rb);box-shadow:0 8px 16px rgba(0,5,119,.15)}
+.gt a.big{grid-column:1/3}.gt a.big img{max-height:430px;object-fit:contain}
+.gt img{display:block;width:100%;border-radius:8px;background:#eef1fb}
+.gt b{display:block;font-size:13.5px;font-weight:900;margin-top:8px;line-height:1.25;text-align:center}
+.gt small{display:block;font-size:11.5px;font-weight:600;color:#4a4f8a;text-align:center;line-height:1.3;margin-top:2px}
+.gtn{font-size:12px;text-align:center;color:#4a4f8a;margin:10px 0 0}
+/* sections */
+.sec{padding:30px 18px;color:#fff}.sec.lt{background:#fff;color:var(--rb)}
+.sec h2{margin:0 0 12px;font-weight:900;font-size:25px;line-height:1.2;text-transform:uppercase;text-align:center;color:#fff}.sec.lt h2{color:var(--rb)}
+.sec h2 span{display:inline-block;margin-top:6px;background:var(--y);color:var(--rb);border:3px solid var(--rb);border-radius:12px;padding:1px 14px 3px;box-shadow:0 0 0 3px var(--y)}
+.sub{text-align:center;margin:0 0 12px;font-size:14px;color:#e2e4ff}.lt .sub{color:#4a4f8f}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin:16px 36px}
+.facts div{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:12.5px;padding:0 10px;text-transform:uppercase;color:var(--rb);box-shadow:0 8px 16px rgba(0,0,20,.3)}
+.facts b{display:block;font-size:30px;font-weight:900;line-height:1.05}
+.facts div:nth-child(1){background:var(--y)}.facts div:nth-child(2){background:var(--l)}.facts div:nth-child(3){background:#fff}.facts div:nth-child(4){background:var(--r);color:#fff}
+.hl{text-align:center;margin:4px 0 12px;font-weight:900;font-size:18px;text-transform:uppercase;color:var(--y)}.hl small{display:block;font-size:12px;font-weight:600;text-transform:none;color:#e2e4ff}
+.ck{list-style:none;padding:0;margin:12px 0}.ck li{position:relative;margin:10px 0;padding:11px 14px 11px 48px;background:#fff;color:#1b1f5c;border:2px solid var(--rb);border-radius:16px;font-size:14.5px;line-height:1.45;font-weight:500}
+.ck li b{font-weight:800;color:var(--rb)}
+.ck li:before{content:"";position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23000577' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.lt .ck li{background:#f4f5ff}
+.ck.no li:before{background-color:var(--y)}
+.note{font-size:12.5px;color:#d7d9f5;text-align:center;margin:14px 0 0}.lt .note{color:#4a4f8f}
+.rv img{width:100%;display:block;border-radius:16px;border:3px solid #fff;margin:0 0 12px;background:#fff}
+.map{width:100%;border-radius:16px;border:2px solid #d5d8f2;display:block}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.oc{margin:0 0 24px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,20,.4);border:4px solid #fff;color:var(--rb)}.oc.hot{border-color:var(--y);box-shadow:0 0 0 3px var(--rb),0 10px 24px rgba(0,0,20,.4)}
+.oc img{width:100%;display:block;border-radius:18px 18px 0 0}.oc .in{padding:12px 16px 18px;text-align:center}
+.oc .pr{font-size:32px;font-weight:900;color:var(--rb);line-height:1.15}.oc .pr s{font-size:16px;color:#9a9cbf;font-weight:600}.oc .pr small{display:block;font-size:13px;color:#4a4f8f;font-weight:600;margin-top:2px}
+form{background:#fff;border-radius:22px;padding:18px;box-shadow:0 10px 24px rgba(0,0,20,.4);color:var(--rb);border:3px solid var(--y)}
+label{display:block;font-weight:800;margin:12px 0 4px;font-size:14px}input,select,textarea{width:100%;padding:13px;border:2px solid #c9cce8;border-radius:12px;font:inherit;font-size:15px;color:#1b1f5c}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rb)}
+#sum{margin:12px 0;background:#f4f5ff;border:2px dashed var(--rb);border-radius:14px;padding:10px 14px;font-size:14.5px;line-height:1.55}#sum b{color:var(--r)}
+#out{display:none;margin-top:14px;background:#f4f5ff;border:2px dashed var(--rb);border-radius:12px;padding:12px;white-space:pre-wrap;font-size:14px}
+.pol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pol div{background:#f4f5ff;border:2px solid var(--rb);border-radius:18px;text-align:center;padding:14px 6px;font-weight:800;font-size:14px;color:var(--rb);line-height:1.3}
+.pol div:nth-child(2) .ic,.pol div:nth-child(4) .ic{background:var(--r)}
+footer{background:var(--rb);color:#d7d9f5;padding:24px 18px 26px;font-size:13.5px}footer .lg{background:#fff;border-radius:16px;padding:12px;margin-bottom:14px;text-align:center}footer .lg img{height:34px;display:block;margin:auto}footer b{color:#fff;font-weight:800}.dis{font-size:11.5px;opacity:.8;margin-top:10px}
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:9;padding:9px 8px 10px;background:rgba(46,48,123,.97);box-shadow:0 -4px 14px rgba(0,0,0,.3)}.bar a{width:90%;max-width:480px;display:block;text-align:center;margin:auto;animation:none}
+body{padding-bottom:76px}
+/* vòng quay (giữ nguyên bản đã duyệt) */
+.wheelbox{color:#fff;text-align:center;padding:26px 14px 30px}
+.wheelbox p{margin:4px 0 14px;font-size:14px;opacity:.9}
+.wrap{position:relative;width:min(90vw,400px);aspect-ratio:1;margin:22px auto 0;flex:none;border-radius:50%;box-shadow:0 14px 30px rgba(0,0,30,.45)}.wrap #cv{width:100%;height:100%;display:block;transition:transform 5s cubic-bezier(.12,.7,.1,1)}
+.ptr{position:absolute;top:-36px;left:50%;transform:translateX(-50%);width:44px;height:58px;z-index:3;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+.go{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:21%;aspect-ratio:1;border-radius:50%;background:#DB002F;border:5px solid #fff;font-family:inherit;font-weight:900;color:#fff;font-size:17px;line-height:1.05;cursor:pointer;z-index:3;box-shadow:0 4px 10px rgba(0,0,0,.4)}.go span{color:#FFF46F;display:block}
+.wheelbox h2.wt{color:#fff}.wt{margin:0 0 6px;font-weight:900;font-size:40px;line-height:1.05;color:#fff;text-transform:uppercase}.wt span{display:inline-block;margin-top:6px;background:#FFF46F;color:#000577;border:3px solid #000577;border-radius:12px;padding:2px 16px 4px;box-shadow:0 0 0 2px #FFF46F}
+.wnote{align-self:center;display:inline-block;margin-top:18px!important;background:#fff;color:#DB002F;font-weight:900;border-radius:20px;padding:7px 16px;font-size:14px!important;opacity:1!important}
+#res{display:none;margin:18px 6px 0;background:#fff;color:var(--rb);border-radius:16px;padding:14px;font-size:16px}#res b{color:var(--r)}
+.wheelbox{position:fixed;inset:0;z-index:99;overflow:auto;display:none;flex-direction:column;justify-content:center;background:#2E307B}.wheelbox.on{display:flex}
+.x{position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:36px;cursor:pointer}
+</style></head><body><div class="col">
+
+<header class="hero dk">
+<div class="dD" style="font-size:560px;left:-250px;top:330px">D</div>
+<div class="dot" style="width:70px;height:70px;left:-24px;top:560px;background:#DB002F"></div><div class="dot" style="width:34px;height:34px;left:32px;top:548px;background:#FFF46F"></div><div class="dot" style="width:46px;height:46px;right:14px;top:350px;background:#CBD73C"></div><div class="dot" style="width:22px;height:22px;right:56px;top:334px;background:#DB002F"></div>
+<img class="lgc" src="logo-cum-trang.png" alt="Thành An | Delical">
+<img src="seal.png" class="seal" alt="Dấu chính hãng Delical nhập khẩu Pháp">
+<h1>Delical<br>HP HC<br><span class="bx">Nắp xanh · Không đường<svg class="bow" viewBox="0 0 80 60"><path d="M40 30 C22 4 2 6 6 26 C9 40 26 38 40 30Z" fill="#DB002F"/><path d="M40 30 C58 4 78 6 74 26 C71 40 54 38 40 30Z" fill="#DB002F"/><path d="M38 31 L24 58 L33 54 L38 60 L42 33Z M42 31 L56 58 L47 54 L42 60 L38 33Z" fill="#B00026"/><circle cx="40" cy="30" r="8" fill="#F0284F"/></svg></span></h1>
+<div class="vn">Vị ngọt dịu nhẹ, dễ uống</div>
+<p class="lead">Thực phẩm dinh dưỡng y học, sản xuất tại Pháp. Quay vòng quay may mắn để nhận ưu đãi và quà tặng.</p>
+<div class="stage"><div class="glow"></div><div class="spec"><b>20G</b>đạm<b style="font-size:19px;margin-top:2px">7G</b>chất xơ</div>
+<img src="thung.png" class="p" style="left:-2%;width:46%;bottom:20px" alt=""><img src="chai.png" class="p" style="left:50%;transform:translateX(-50%);height:300px" alt="Delical nắp xanh"><img src="loc.png" class="p" style="right:0;height:200px;bottom:22px" alt=""></div>
+<a class="btn" href="#quay" onclick="openW()">Quay nhận quà ngay</a>
+</header>
+
+<div class="trust">
+<div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9.5h4.5L21 13v3h-8z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>Freeship mọi<br>đơn mua hàng</div>
+<div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.3-7.5 10-4.3-1.7-7.5-5.4-7.5-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>Cam kết hàng<br>nhập khẩu<br>chính hãng</div>
+<div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5a1.5 1.5 0 0 0-1.5 1.5v16a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V7.5z"/><path d="M14 2.5v5h5M8.5 13h7M8.5 17h5"/></svg></span>Đầy đủ<br>giấy tờ</div>
+<div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.6"/><path d="M4.5 21c0-4.1 3.4-7 7.5-7s7.5 2.9 7.5 7"/><path d="M12 15.5v4.5M9.8 17.8h4.4"/></svg></span>Có dược sĩ<br>tư vấn</div>
+</div>
+
+<section class="sec lt" id="giayto" style="padding-top:22px"><h2>Giấy tờ <span>đầy đủ</span></h2>
+<p class="sub" style="color:#4a4f8a">Delical HP HC nhập khẩu chính hãng từ Pháp, đã công bố sản phẩm tại Việt Nam</p>
+<div class="gt">
+<a class="big" href="giay-to/cong-bo-hphc.jpg" target="_blank"><img src="giay-to/cong-bo-hphc.jpg" alt="Giấy tiếp nhận đăng ký bản công bố sản phẩm Delical HP HC số 218/2024/ĐKSP" loading="lazy"><b>Giấy tiếp nhận đăng ký bản công bố sản phẩm</b><small>Số 218/2024/ĐKSP, Chi cục An toàn vệ sinh thực phẩm Hưng Yên</small></a>
+<a href="giay-to/ifs-food.jpg" target="_blank"><img src="giay-to/ifs-food.jpg" alt="Chứng nhận IFS Food v8 nhà máy Société Laitière de Vitré" loading="lazy"><b>Chứng nhận<br>IFS Food v8</b><small>Nhà máy Société Laitière de Vitré, Pháp</small></a>
+<a href="giay-to/fssc-22000.jpg" target="_blank"><img src="giay-to/fssc-22000.jpg" alt="Chứng nhận FSSC 22000 nhà máy Société Laitière de Vitré" loading="lazy"><b>Chứng nhận<br>FSSC 22000</b><small>Nhà máy Société Laitière de Vitré, Pháp</small></a>
+</div>
+<p class="gtn">Chạm vào ảnh để xem rõ giấy tờ</p>
+</section>
+<section class="sec dk"><div class="dD" style="font-size:440px;left:-260px;top:40px">D</div><div class="dot" style="width:54px;height:54px;right:-18px;top:-14px;background:#DB002F"></div><div class="dot" style="width:26px;height:26px;right:28px;top:22px;background:#CBD73C"></div>
+<h2>Delical <span>nắp xanh</span></h2>
+<p class="sub">Mỗi chai 200ml gồm</p>
+<div class="facts"><div><b>20 g</b>đạm</div><div><b>300</b>kcal năng lượng</div><div><b>7 g</b>chất xơ</div><div><b>0</b>đường bổ sung</div></div>
+<p class="hl">Không đường<small>Vị ngọt dịu nhẹ, dễ uống</small></p>
+<ul class="ck"><li><b>Thực phẩm dinh dưỡng y học</b>, đạm cao, chai nhỏ tiện mang theo.</li><li>Không đường. Vị ngọt dịu nhẹ, dễ uống.</li><li>Sản xuất tại Pháp, nhập khẩu chính hãng, phân phối bởi Thành An Group.</li><li>Sử dụng cho người bệnh với sự giám sát của nhân viên y tế.</li></ul></section>
+
+<section class="sec lt"><h2>Đối tượng sử dụng<br><span>Delical HPHC</span></h2>
+<p class="sub">Thực phẩm dinh dưỡng y học, giàu đạm, năng lượng cao, không đường. Vị ngọt dịu nhẹ, dễ uống.</p>
+<ul class="ck"><li>Trẻ từ 3 tuổi trở lên, người bị suy nhược cơ thể, thiếu hụt dinh dưỡng.</li><li>Người ăn uống kém, khó nhai nuốt: đau ốm lâu ngày, biếng ăn (dùng dưới sự giám sát nhân viên y tế).</li><li>Người sau phẫu thuật, bệnh nhân ung thư.</li><li>Mẹ sau sinh cần bổ sung dinh dưỡng.</li><li>Người tập thể dục thể thao cần chế độ dinh dưỡng giàu đạm.</li><li>Người bệnh tiểu đường.</li><li>Mẹ bầu bị tiểu đường thai kì.</li></ul></section>
+
+<section class="sec dk"><div class="dD" style="font-size:480px;left:-270px;top:120px">D</div>
+<h2>Hướng dẫn sử dụng<br><span>Delical HPHC</span></h2>
+<ul class="ck"><li>Dùng trực tiếp, lắc đều trước khi uống (sản phẩm nhiều dinh dưỡng dễ lắng đọng bên dưới).</li><li>Nên dùng trước hoặc sau bữa ăn 1,5 đến 2 giờ.</li><li>Liều dùng: 1 đến 3 chai/ngày hoặc theo hướng dẫn của bác sĩ/chuyên gia y tế.</li><li>Ngon hơn khi uống lạnh.</li><li>Sau khi mở nắp, nếu chưa dùng hết, đậy kín, bảo quản lạnh và sử dụng trong vòng 24 giờ.</li></ul></section>
+
+<section class="sec lt"><h2>Lưu ý khi sử dụng<br><span>Delical HPHC</span></h2>
+<ul class="ck no"><li>Không dùng cho đối tượng liên quan đến glactose huyết (galactosemia).</li><li>Điều chỉnh liều lượng phù hợp với bệnh nhân suy giảm chức năng gan thận.</li><li>Cần lưu ý khi sử dụng cho trẻ em dưới 3 tuổi và người dị ứng thành phần.</li></ul>
+<p class="note">Thực phẩm dinh dưỡng y học. Sử dụng cho người bệnh với sự giám sát của nhân viên y tế. Sản phẩm không phải là thuốc, không có tác dụng thay thế thuốc chữa bệnh.</p></section>
+
+<section class="sec dk"><div class="dot" style="width:60px;height:60px;right:-22px;top:-16px;background:#FFF46F"></div><div class="dot" style="width:28px;height:28px;right:26px;top:-6px;background:#DB002F"></div>
+<h2>Khách hàng <span>nói gì</span></h2>
+<p class="sub">Đánh giá thật của khách đã mua Delical trên Shopee</p>
+<div class="rv"><img src="dg/dg1.jpg" alt="Đánh giá khách hàng Delical trên Shopee"><img src="dg/dg2.jpg" alt="Đánh giá khách hàng Delical trên Shopee"></div></section>
+
+<section class="sec lt"><h2>Phân phối tại<br><span>các bệnh viện</span></h2>
+<p class="sub">Delical đã được phân phối tại các bệnh viện lớn, hệ thống nhà thuốc và chuỗi bán lẻ uy tín</p>
+<img src="bv/bv19.jpg" class="map" alt="Bản đồ phân phối Delical tại các bệnh viện">
+<div class="gal"><img src="bv/bv05.jpg" alt=""><img src="bv/bv06.jpg" alt=""><img src="bv/bv16.jpg" alt=""><img src="bv/bv17.jpg" alt=""><img src="bv/bv11.jpg" alt=""><img src="bv/bv12.jpg" alt=""></div>
+<p class="note">Hình ảnh hoạt động của Thành An Group tại các bệnh viện.</p></section>
+
+<section class="wheelbox" id="quay"><button class="x" id="x" aria-label="Đóng">×</button><h2 class="wt">Vòng quay<br><span>may mắn</span></h2><p>Trúng quà nào, cộng ngay vào đơn</p>
+<div class="wrap"><svg class="ptr" viewBox="0 0 44 58"><path d="M22 57 L3 26 A20 20 0 1 1 41 26Z" fill="#fff"/><path d="M22 50 L7 25 A16 16 0 1 1 37 25Z" fill="#DB002F"/><circle cx="22" cy="20" r="6" fill="#FFF46F"/></svg><img id="cv" src="vong-quay-dia.png" alt="Vòng quay 8 ô quà: máy sấy tóc, voucher 50K, túi tote, Delical nắp xanh, ly giữ nhiệt, voucher 100K, Delical nắp vàng, voucher 70K"><button class="go" id="go">QUAY<span>NGAY</span></button></div>
+<p class="wnote">Mỗi số điện thoại được quay 1 lần</p>
+<div id="res"></div></section>
+
+<section class="sec dk" id="uudai"><div class="dD" style="font-size:520px;left:-290px;top:700px">D</div><div class="dot" style="width:64px;height:64px;left:-24px;top:-18px;background:#DB002F"></div><div class="dot" style="width:30px;height:30px;left:32px;top:-4px;background:#FFF46F"></div>
+<h2>Chọn <span>ưu đãi</span><br>của bạn</h2><p class="sub">Quà vòng quay được cộng thêm vào đơn</p>
+<div class="oc"><img src="offer1.png" alt="Option 1"><div class="in"><div class="pr">480.000đ<br><s>560.000đ</s><small>1 lốc 4 chai, giảm 80.000đ, freeship</small></div><a class="btn" href="#dat" data-o="1" style="margin-bottom:0">Đặt option 1</a></div></div>
+<div class="oc hot"><img src="offer2.png" alt="Option 2"><div class="in"><div class="pr">944.000đ<br><s>1.120.000đ</s><small>2 lốc 8 chai, giảm 176.000đ, freeship</small></div><a class="btn" href="#dat" data-o="2" style="margin-bottom:0">Đặt option 2</a></div></div>
+<div class="oc"><img src="offer3.png" alt="Option 3"><div class="in"><div class="pr">2.760.000đ<br><s>3.360.000đ</s><small>1 thùng 24 chai, giảm 600.000đ, freeship</small></div><a class="btn" href="#dat" data-o="3" style="margin-bottom:0">Đặt option 3</a></div></div>
+<div class="oc"><img src="offer0.png" alt="Option 0"><div class="in"><div class="pr">0đ<small>Chỉ lấy quà trúng thưởng, trả phí ship 40.000đ</small></div><a class="btn" href="#dat" data-o="0" style="margin-bottom:0">Chỉ nhận quà</a></div></div>
+</section>
+
+
+<section class="sec dk" id="dat" style="padding-top:6px"><h2>Để lại số điện thoại<br>+ địa chỉ <span>nhận ưu đãi</span></h2>
+<form id="f"><label>Ưu đãi</label><select id="o"><option value="1">Option 1: 1 lốc 4 chai, giảm còn 480.000đ, freeship</option><option value="2" selected>Option 2: 2 lốc 8 chai, giảm còn 944.000đ, freeship</option><option value="3">Option 3: 1 thùng 24 chai, giảm còn 2.760.000đ, freeship</option><option value="0">Chỉ nhận quà (ship 40.000đ)</option></select><div id="sum"></div>
+<label>Họ tên</label><input id="n" required><label>Số điện thoại</label><input id="p" type="tel" required pattern="0[0-9]{9}" placeholder="0xxxxxxxxx"><label>Địa chỉ nhận hàng</label><textarea id="a" rows="2" required></textarea>
+<button class="btn" style="width:100%;text-align:center;margin-top:18px">Đặt hàng ngay</button><div id="out"></div></form>
+<p class="note"><b style="color:#FFF46F">Lưu ý:</b> khách nhập đúng thông tin, nhân viên CSKH sẽ liên hệ trong 24 giờ. Quà tặng có số lượng giới hạn.</p></section>
+
+<section class="sec lt"><h2>Chính sách <span>bán hàng</span></h2><div class="pol">
+<div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9.5h4.5L21 13v3h-8z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>Freeship mọi<br>đơn mua hàng</div>
+<div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.3-7.5 10-4.3-1.7-7.5-5.4-7.5-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>Cam kết hàng<br>nhập khẩu<br>chính hãng</div>
+<div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5a1.5 1.5 0 0 0-1.5 1.5v16a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V7.5z"/><path d="M14 2.5v5h5M8.5 13h7M8.5 17h5"/></svg></span>Đầy đủ<br>giấy tờ</div>
+<div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.6"/><path d="M4.5 21c0-4.1 3.4-7 7.5-7s7.5 2.9 7.5 7"/><path d="M12 15.5v4.5M9.8 17.8h4.4"/></svg></span>Có dược sĩ<br>tư vấn</div>
+</div></section>
+
+<footer><div class="lg"><img src="logo-cum-mau.png" alt="Thành An | Delical"></div>
+<b>Công ty TNHH Thương mại và Dược phẩm Thành An</b><br>Hotline: 0979.406.405<br>Email: cskh@duocphamthanhan.vn<br>Website: Duocphamthanhan.vn
+<div class="dis">Thực phẩm dinh dưỡng y học. Sản phẩm không phải là thuốc, không có tác dụng thay thế thuốc chữa bệnh. Kết quả sử dụng có thể khác nhau tùy từng người.</div></footer>
+</div>
+<div class="bar"><a class="btn" href="#quay" onclick="openW()">Quay nhận quà ngay</a></div>
+<script>
+const ZALO_LINK="https://zalo.me/0979406405";
+const ORDER_ENDPOINT="";   // dán URL Apps Script (/exec), xem apps-script-nhan-don.gs
+const O={1:{n:"Option 1: 1 lốc 4 chai, freeship",p:480000,s:0},2:{n:"Option 2: 2 lốc 8 chai, freeship",p:944000,s:0},3:{n:"Option 3: 1 thùng 24 chai, freeship",p:2760000,s:0},0:{n:"Chỉ nhận quà (không mua hàng)",p:0,s:40000}};
+// Vòng quay: 8 ô. g = quà cộng vào đơn, v = tiền voucher trừ vào đơn. Chỉnh tỉ lệ bằng cách đổi số ô trong SEG.
+const SEG=[{t:"MÁY SẤY\nTÓC",g:"1 máy sấy tóc",c:"#e63946"},{t:"VOUCHER\n50K",g:"Voucher 50.000đ",v:50000,c:"#2b3180"},{t:"TÚI\nTOTE",g:"1 túi tote Thành An",c:"#e63946"},{t:"DELICAL\nNẮP XANH",g:"1 chai Delical nắp xanh",c:"#2b3180"},{t:"LY GIỮ\nNHIỆT",g:"1 ly giữ nhiệt",c:"#f2b705"},{t:"VOUCHER\n100K",g:"Voucher 100.000đ",v:100000,c:"#e63946"},{t:"DELICAL\nNẮP VÀNG",g:"1 chai Delical nắp vàng",c:"#2b3180"},{t:"VOUCHER\n70K",g:"Voucher 70.000đ",v:70000,c:"#e63946"}];
+const vnd=n=>n.toLocaleString("vi-VN")+"đ";
+const cv=document.getElementById("cv"),N=SEG.length; // đĩa quay là ảnh vong-quay-dia.png, thứ tự ô theo chiều kim đồng hồ từ đỉnh, khớp SEG
+let rot=0,spun=localStorage.getItem("dlx_spun");
+const prize=()=>spun===null?null:SEG[+spun];
+function calc(){const k=o.value,P=prize(),od=O[k],v=P&&P.v&&k!="0"?Math.min(P.v,od.p):0;return{k,od,P,v,total:od.p-v+od.s}}
+function upd(){const c=calc(),vo=prize()&&prize().v;
+o.querySelector('option[value="0"]').disabled=!!vo;if(vo&&o.value=="0")o.value="2";
+const d=calc();let h="<b>"+d.od.n+"</b><br>";
+if(d.od.p)h+="Tiền hàng: "+vnd(d.od.p)+"<br>";
+if(d.P)h+=d.P.v?"Voucher trúng: -"+vnd(d.v)+"<br>":"Quà trúng cộng thêm: <b>"+d.P.g+"</b><br>";else h+="<i>Quay vòng quay để nhận thêm quà vào đơn</i><br>";
+h+=d.od.s?"Phí ship: "+vnd(d.od.s)+"<br>":"Freeship<br>";
+h+="Tổng thanh toán: <b>"+vnd(d.total)+"</b>";sum.innerHTML=h}
+o.onchange=upd;
+document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{o.value=b.dataset.o;upd()});
+function show(i){const P=SEG[i];res.style.display="block";res.innerHTML="🎉 Chúc mừng! Bạn trúng <b>"+P.g+"</b>.<br>Quà được cộng vào đơn khi bạn chọn ưu đãi bên dưới.<br><a class='btn o' id='claim' href='#uudai' style='animation:none;margin-bottom:0'>Chọn ưu đãi ngay</a>";upd()}
+function openW(){quay.classList.add("on")}function closeW(){quay.classList.remove("on")}
+document.getElementById("x").onclick=closeW;res.addEventListener("click",e=>{if(e.target.id=="claim")closeW()});
+upd();if(spun===null)openW();else{show(+spun)}
+go.onclick=function(){if(spun!==null){show(+spun);return}
+go.disabled=true;const i=Math.floor(Math.random()*N);
+rot+=360*6+(360-i*(360/N))-rot%360;cv.style.transform="rotate("+rot+"deg)";
+setTimeout(()=>{spun=i;localStorage.setItem("dlx_spun",i);show(i);go.disabled=false},5200)};
+f.onsubmit=async e=>{e.preventDefault();
+const c=calc(),gift=c.P?c.P.g:"",ph=p.value.replace(/\D/g,""),got=JSON.parse(localStorage.getItem("dlx_phones")||"[]");
+const txt=`ĐƠN DELICAL NẮP XANH\n${c.od.n}\nQuà vòng quay: ${gift||"không"}\nTổng thanh toán: ${vnd(c.total)}\nTên: ${n.value}\nSĐT: ${p.value}\nĐịa chỉ: ${a.value}`;
+const dupMsg="Số điện thoại này đã nhận quà. Mỗi số điện thoại chỉ nhận quà 1 lần. Bạn có thể chọn Option 1, 2 hoặc 3.";
+if(c.k=="0"&&got.includes(ph)){out.textContent=dupMsg;out.style.display="block";return}
+if(ORDER_ENDPOINT){try{const body=JSON.stringify({time:new Date().toLocaleString("vi-VN"),option:c.od.n,name:n.value,phone:p.value,address:a.value,gift:gift,total:c.total});let dup=false;
+try{const r=await fetch(ORDER_ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain"},body});dup=(await r.json()).r=="dup"}catch(_){await fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body})}
+if(dup){out.textContent=dupMsg;out.style.display="block";return}
+if(c.k=="0"){got.push(ph);localStorage.setItem("dlx_phones",JSON.stringify(got))}
+out.textContent="Đã nhận đơn. Nhân viên CSKH sẽ liên hệ trong 24 giờ.\n"+txt;out.style.display="block";return}catch(_){}}
+out.textContent=txt+"\n\n(Đã sao chép. Gửi nội dung này qua Zalo để chốt đơn.)";out.style.display="block";
+try{await navigator.clipboard.writeText(txt)}catch(_){}
+if(ZALO_LINK)window.open(ZALO_LINK,"_blank")};
+</script></body></html>
