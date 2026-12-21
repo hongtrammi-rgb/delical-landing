@@ -86,7 +86,7 @@ body{padding-bottom:76px}
 #res{display:none;margin:18px 6px 0;background:#fff;color:var(--rb);border-radius:16px;padding:14px;font-size:16px}#res b{color:var(--r)}
 .wheelbox{position:fixed;inset:0;z-index:99;overflow:auto;display:none;flex-direction:column;justify-content:center;background:#2E307B}.wheelbox.on{display:flex}
 .x{position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:36px;cursor:pointer}
-</style><style>
+#out.ok{border:2px solid #2E9E4F;background:#EEFAF1}#out.err{border:2px solid #DB002F;background:#FFF0F2;color:#DB002F}.okt{display:block;font-size:19px;color:#1E7A3A;margin-bottom:4px}</style><style>
 .wheelbox p.qbadge{align-self:center;display:inline-block;margin:12px auto 4px;background:#DB002F;color:#fff;font-weight:900;font-size:27px;line-height:1.2;padding:7px 24px 8px;border-radius:40px;border:3px solid #FFF46F;box-shadow:0 0 0 3px #DB002F,0 8px 18px rgba(0,0,0,.4);opacity:1;letter-spacing:.5px;text-transform:uppercase;animation:qb 1.3s ease-in-out infinite}
 @keyframes qb{50%{transform:scale(1.08);box-shadow:0 0 0 3px #DB002F,0 0 26px 6px rgba(255,244,111,.55)}}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:130;pointer-events:none;display:none}
@@ -225,15 +225,20 @@ go.onclick=function(){
 go.disabled=true;const i=Math.floor(Math.random()*N);
 rot+=360*6+(360-i*(360/N))-rot%360;cv.style.transform="rotate("+rot+"deg)";
 setTimeout(()=>{spun=i;localStorage.setItem("dlx_spun",i);show(i);celebrate(i);go.disabled=false},5200)};
-f.onsubmit=async e=>{e.preventDefault();
+// Gửi đơn thẳng vào sheet, không mở Zalo (chị chốt 11:28 ngày 21/12/2026).
+let sending=false,done=false;const fb=f.querySelector("button");
+const esc=t=>String(t).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+f.oninput=()=>{if(done){done=false;fb.disabled=false;fb.textContent="Đặt hàng ngay"}};
+f.onsubmit=async e=>{e.preventDefault();if(sending||done)return;
 const c=calc(),gift=c.P?(c.P.v?c.P.g+" (trừ thực tế "+vnd(c.v)+", sàn "+vnd(MIN_CHAI)+"/chai)":c.P.g):"";
-const txt=`ĐƠN DELICAL NẮP XANH\n${c.od.n}\nQuà vòng quay: ${gift||"không"}\nTổng thanh toán: ${vnd(c.total)}\nTên: ${n.value}\nSĐT: ${p.value}\nĐịa chỉ: ${a.value}`;
-if(ORDER_ENDPOINT){try{const body=JSON.stringify({time:new Date().toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"}),option:c.od.n,name:n.value,phone:p.value,address:a.value,gift:gift,total:c.total});
-await fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body});
-out.textContent="Đã nhận đơn. Nhân viên CSKH sẽ liên hệ trong 24 giờ.\n"+txt;out.style.display="block";return}catch(_){}}
-out.textContent=txt+"\n\n(Đã sao chép. Gửi nội dung này qua Zalo để chốt đơn.)";out.style.display="block";
-try{await navigator.clipboard.writeText(txt)}catch(_){}
-if(ZALO_LINK)window.open(ZALO_LINK,"_blank")};
+const txt=`${c.od.n}\nQuà vòng quay: ${gift||"không"}\nTổng thanh toán: ${vnd(c.total)}\nTên: ${n.value}\nSĐT: ${p.value}\nĐịa chỉ: ${a.value}`;
+const body=JSON.stringify({time:new Date().toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"}),option:c.od.n,name:n.value,phone:p.value,address:a.value,gift:gift,total:c.total});
+sending=true;fb.disabled=true;fb.textContent="Đang gửi đơn...";let ok=false;
+for(let k=0;k<3&&!ok;k++){try{await fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body});ok=true}catch(_){await new Promise(r=>setTimeout(r,1500))}}
+sending=false;
+if(ok){done=true;fb.textContent="Đã gửi đơn ✓";out.className="ok";out.innerHTML="<b class='okt'>🎉 Đặt đơn thành công!</b>Cảm ơn bạn. Nhân viên CSKH sẽ gọi xác nhận đơn trong 24 giờ.\n\n"+esc(txt)}
+else{fb.disabled=false;fb.textContent="Đặt hàng ngay";out.className="err";out.textContent="Chưa gửi được đơn do mạng chập chờn. Bạn kiểm tra kết nối rồi bấm Đặt hàng ngay lần nữa nhé."}
+out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"center"})};
 </script><canvas id="fx"></canvas>
 <div class="cg" id="cg" role="dialog" aria-modal="true"><div class="cd"><button class="cx" id="cgx" aria-label="Đóng">×</button>
 <p class="ch">Chúc mừng bạn!</p><div class="gb"><img id="cgi" alt=""></div><p class="cl">Bạn đã trúng</p><p class="cn" id="cgn"></p><p class="cs">Quà được cộng ngay vào đơn khi bạn chọn ưu đãi.</p>
