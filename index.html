@@ -147,7 +147,7 @@ body{padding-bottom:76px}
 <p class="note">Hình ảnh hoạt động của Thành An Group tại các bệnh viện.</p></section>
 
 <section class="wheelbox" id="quay"><button class="x" id="x" aria-label="Đóng">×</button><h2 class="wt">Vòng quay<br><span>may mắn</span></h2><p>Trúng quà nào, cộng ngay vào đơn</p>
-<div class="wrap"><svg class="ptr" viewBox="0 0 44 58"><path d="M22 57 L3 26 A20 20 0 1 1 41 26Z" fill="#fff"/><path d="M22 50 L7 25 A16 16 0 1 1 37 25Z" fill="#DB002F"/><circle cx="22" cy="20" r="6" fill="#FFF46F"/></svg><img id="cv" src="vong-quay-dia.png" alt="Vòng quay 8 ô quà: máy sấy tóc, Delical nắp vàng, túi tote, Delical nắp xanh, ly giữ nhiệt, túi tote, Delical nắp vàng, Delical nắp xanh"><button class="go" id="go">QUAY<span>NGAY</span></button></div>
+<div class="wrap"><svg class="ptr" viewBox="0 0 44 58"><path d="M22 57 L3 26 A20 20 0 1 1 41 26Z" fill="#fff"/><path d="M22 50 L7 25 A16 16 0 1 1 37 25Z" fill="#DB002F"/><circle cx="22" cy="20" r="6" fill="#FFF46F"/></svg><img id="cv" src="vong-quay-dia.png" alt="Vòng quay 9 ô quà: máy sấy tóc, Delical nắp vàng, túi tote, Delical nắp xanh, ly giữ nhiệt, túi tote, túi vải quà, 1 lốc Delical nắp vàng, 1 lốc Delical nắp xanh"><button class="go" id="go">QUAY<span>NGAY</span></button></div>
 <div id="res"></div></section>
 
 <section class="sec dk" id="uudai"><div class="dD" style="font-size:520px;left:-290px;top:700px">D</div><div class="dot" style="width:64px;height:64px;left:-24px;top:-18px;background:#DB002F"></div><div class="dot" style="width:30px;height:30px;left:32px;top:-4px;background:#FFF46F"></div>
@@ -182,8 +182,8 @@ const ORDER_ENDPOINT="";   // dán URL Apps Script (/exec), xem apps-script-nhan
 const O={1:{n:"Option 1: 1 lốc 4 chai, freeship",p:480000,g:560000,c:4,s:0},2:{n:"Option 2: 2 lốc 8 chai, freeship",p:944000,g:1120000,c:8,s:0},3:{n:"Option 3: 1 thùng 24 chai, freeship",p:2760000,g:3360000,c:24,s:0}};
 // Voucher (chị chốt 21/12/2026, 09:57): trừ voucher vào giá ưu đãi p, nhưng giá sau voucher không dưới MIN_CHAI đồng/chai (c = số chai).
 const MIN_CHAI=115000;
-// Vòng quay: 8 ô quà hiện vật (bỏ voucher, chị chốt 21/12/2026 10:04). g = quà cộng vào đơn; nếu thêm lại ô voucher thì ghi v = tiền, đơn tự chặn sàn MIN_CHAI. Chỉnh tỉ lệ bằng cách đổi số ô trong SEG.
-const SEG=[{t:"MÁY SẤY\nTÓC",g:"1 máy sấy tóc",c:"#e63946"},{t:"DELICAL\nNẮP VÀNG",g:"1 chai Delical nắp vàng",c:"#2b3180"},{t:"TÚI\nTOTE",g:"1 túi tote Thành An",c:"#e63946"},{t:"DELICAL\nNẮP XANH",g:"1 chai Delical nắp xanh",c:"#2b3180"},{t:"LY GIỮ\nNHIỆT",g:"1 ly giữ nhiệt",c:"#f2b705"},{t:"TÚI\nTOTE",g:"1 túi tote Thành An",c:"#e63946"},{t:"DELICAL\nNẮP VÀNG",g:"1 chai Delical nắp vàng",c:"#2b3180"},{t:"DELICAL\nNẮP XANH",g:"1 chai Delical nắp xanh",c:"#2b3180"}];
+// Vòng quay: 9 ô quà hiện vật (bỏ voucher 10:04, chị chốt danh sách 9 ô 10:12 ngày 21/12/2026). g = quà cộng vào đơn; nếu thêm lại ô voucher thì ghi v = tiền, đơn tự chặn sàn MIN_CHAI. Chỉnh tỉ lệ bằng cách đổi số ô trong SEG.
+const SEG=[{t:"MÁY SẤY\nTÓC",g:"1 máy sấy tóc",c:"#e63946"},{t:"DELICAL\nNẮP VÀNG",g:"1 chai Delical nắp vàng",c:"#2b3180"},{t:"TÚI\nTOTE",g:"1 túi tote Thành An",c:"#e63946"},{t:"DELICAL\nNẮP XANH",g:"1 chai Delical nắp xanh",c:"#2b3180"},{t:"LY GIỮ\nNHIỆT",g:"1 ly giữ nhiệt",c:"#f2b705"},{t:"TÚI\nTOTE",g:"1 túi tote Thành An",c:"#e63946"},{t:"TÚI VẢI\nQUÀ",g:"1 túi vải quà",c:"#e63946"},{t:"1 LỐC\nNẮP VÀNG",g:"1 lốc Delical nắp vàng (4 chai)",c:"#2b3180"},{t:"1 LỐC\nNẮP XANH",g:"1 lốc Delical nắp xanh (4 chai)",c:"#2b3180"}];
 const vnd=n=>n.toLocaleString("vi-VN")+"đ";
 const cv=document.getElementById("cv"),N=SEG.length; // đĩa quay là ảnh vong-quay-dia.png, thứ tự ô theo chiều kim đồng hồ từ đỉnh, khớp SEG
 let rot=0,spun=localStorage.getItem("dlx_spun");
