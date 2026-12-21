@@ -86,6 +86,24 @@ body{padding-bottom:76px}
 #res{display:none;margin:18px 6px 0;background:#fff;color:var(--rb);border-radius:16px;padding:14px;font-size:16px}#res b{color:var(--r)}
 .wheelbox{position:fixed;inset:0;z-index:99;overflow:auto;display:none;flex-direction:column;justify-content:center;background:#2E307B}.wheelbox.on{display:flex}
 .x{position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:36px;cursor:pointer}
+</style><style>
+.wheelbox p.qbadge{align-self:center;display:inline-block;margin:12px auto 4px;background:#DB002F;color:#fff;font-weight:900;font-size:27px;line-height:1.2;padding:7px 24px 8px;border-radius:40px;border:3px solid #FFF46F;box-shadow:0 0 0 3px #DB002F,0 8px 18px rgba(0,0,0,.4);opacity:1;letter-spacing:.5px;text-transform:uppercase;animation:qb 1.3s ease-in-out infinite}
+@keyframes qb{50%{transform:scale(1.08);box-shadow:0 0 0 3px #DB002F,0 0 26px 6px rgba(255,244,111,.55)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:130;pointer-events:none;display:none}
+.cg{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(10,12,60,.72);padding:18px}.cg.on{display:flex}
+.cg .cd{position:relative;width:min(92vw,370px);background:#fff;border-radius:24px;border:4px solid #FFF46F;box-shadow:0 0 0 4px #DB002F,0 20px 40px rgba(0,0,0,.5);text-align:center;color:#000577;padding:22px 16px 20px;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+.cg .cx{position:absolute;top:6px;right:10px;background:none;border:0;font-size:28px;color:#8a8db8;cursor:pointer;line-height:1}
+.cg .ch{margin:0;font-weight:900;font-size:30px;line-height:1.1;color:#DB002F;text-transform:uppercase;animation:wig 1s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.cg .gb{position:relative;width:190px;height:190px;margin:12px auto 6px;display:flex;align-items:center;justify-content:center}
+.cg .gb:before{content:"";position:absolute;inset:-14px;border-radius:50%;background:repeating-conic-gradient(#FFF46F 0 12deg,#fff 12deg 24deg);animation:sp 6s linear infinite;-webkit-mask:radial-gradient(circle,#000 45%,transparent 71%);mask:radial-gradient(circle,#000 45%,transparent 71%)}
+@keyframes sp{to{transform:rotate(360deg)}}
+.cg .gb img{position:relative;max-width:150px;max-height:170px;filter:drop-shadow(0 8px 10px rgba(0,0,40,.35));animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) scale(1.04)}}
+.cg .cl{margin:4px 0 0;font-size:15px;font-weight:700;color:#4a4f8f}
+.cg .cn{margin:2px 0 8px;font-size:24px;font-weight:900;line-height:1.2;color:#000577;text-transform:uppercase}
+.cg .cs{margin:0 0 4px;font-size:13.5px;color:#4a4f8f}
 </style></head><body><div class="col">
 
 <header class="hero dk">
@@ -147,7 +165,7 @@ body{padding-bottom:76px}
 <div class="gal"><img src="bv/bv05.jpg" alt=""><img src="bv/bv06.jpg" alt=""><img src="bv/bv16.jpg" alt=""><img src="bv/bv17.jpg" alt=""><img src="bv/bv11.jpg" alt=""><img src="bv/bv12.jpg" alt=""></div>
 <p class="note">Hình ảnh hoạt động của Thành An Group tại các bệnh viện.</p></section>
 
-<section class="wheelbox" id="quay"><button class="x" id="x" aria-label="Đóng">×</button><h2 class="wt">Vòng quay<br><span>may mắn</span></h2><p>100% có quà</p>
+<section class="wheelbox" id="quay"><button class="x" id="x" aria-label="Đóng">×</button><h2 class="wt">Vòng quay<br><span>may mắn</span></h2><p class="qbadge">100% có quà</p>
 <div class="wrap"><svg class="ptr" viewBox="0 0 44 58"><path d="M22 57 L3 26 A20 20 0 1 1 41 26Z" fill="#fff"/><path d="M22 50 L7 25 A16 16 0 1 1 37 25Z" fill="#DB002F"/><circle cx="22" cy="20" r="6" fill="#FFF46F"/></svg><img id="cv" src="vong-quay-dia.png" alt="Vòng quay 8 ô quà: máy sấy tóc, Delical nắp vàng, túi vải quà, 1 lốc Delical nắp xanh, túi tote, Delical nắp xanh, ly giữ nhiệt, 1 lốc Delical nắp vàng"><button class="go" id="go">QUAY<span>NGAY</span></button></div>
 <div id="res"></div></section>
 
@@ -206,7 +224,7 @@ upd();if(spun===null)openW();else{show(+spun)}
 go.onclick=function(){
 go.disabled=true;const i=Math.floor(Math.random()*N);
 rot+=360*6+(360-i*(360/N))-rot%360;cv.style.transform="rotate("+rot+"deg)";
-setTimeout(()=>{spun=i;localStorage.setItem("dlx_spun",i);show(i);go.disabled=false},5200)};
+setTimeout(()=>{spun=i;localStorage.setItem("dlx_spun",i);show(i);celebrate(i);go.disabled=false},5200)};
 f.onsubmit=async e=>{e.preventDefault();
 const c=calc(),gift=c.P?(c.P.v?c.P.g+" (trừ thực tế "+vnd(c.v)+", sàn "+vnd(MIN_CHAI)+"/chai)":c.P.g):"";
 const txt=`ĐƠN DELICAL NẮP XANH\n${c.od.n}\nQuà vòng quay: ${gift||"không"}\nTổng thanh toán: ${vnd(c.total)}\nTên: ${n.value}\nSĐT: ${p.value}\nĐịa chỉ: ${a.value}`;
@@ -216,4 +234,38 @@ out.textContent="Đã nhận đơn. Nhân viên CSKH sẽ liên hệ trong 24 gi
 out.textContent=txt+"\n\n(Đã sao chép. Gửi nội dung này qua Zalo để chốt đơn.)";out.style.display="block";
 try{await navigator.clipboard.writeText(txt)}catch(_){}
 if(ZALO_LINK)window.open(ZALO_LINK,"_blank")};
-</script></body></html>
+</script><canvas id="fx"></canvas>
+<div class="cg" id="cg" role="dialog" aria-modal="true"><div class="cd"><button class="cx" id="cgx" aria-label="Đóng">×</button>
+<p class="ch">Chúc mừng bạn!</p><div class="gb"><img id="cgi" alt=""></div><p class="cl">Bạn đã trúng</p><p class="cn" id="cgn"></p><p class="cs">Quà được cộng ngay vào đơn khi bạn chọn ưu đãi.</p>
+<a class="btn o" id="cgo" href="#uudai" style="margin:14px auto 0">Chọn ưu đãi ngay</a></div></div>
+<script>
+// Hiệu ứng trúng quà: pháo hoa + tung hoa, giấy màu và popup ảnh quà (chị yêu cầu 10:50 ngày 21/12/2026). Thứ tự ảnh khớp SEG.
+const QIMG=["may-say","chai-vang","tui-vai","loc-xanh","tui","chai-xanh","ly","loc-vang"];
+const fx=document.getElementById("fx"),fc=fx.getContext("2d"),cg=document.getElementById("cg");
+const FXC=["#DB002F","#FFF46F","#CBD73C","#ffffff","#ff7aa8","#7fd3ff","#ffb02e"];
+let pts=[],rk=[],fxOn=false,fxEnd=0,W=0,H=0,DPR=1;
+function fxSize(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;fx.width=W*DPR;fx.height=H*DPR;fc.setTransform(DPR,0,0,DPR,0,0)}
+const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+function boom(x,y){const c1=pick(FXC),c2=pick(FXC),n=70;for(let k=0;k<n;k++){const a=k/n*6.283+rnd(-.05,.05),v=rnd(2.5,6);pts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.06,dr:.985,l:rnd(60,90),m:0,t:"s",c:k%2?c1:c2,r:rnd(2,3.2)})}
+for(let k=0;k<10;k++)pts.push({x,y,vx:rnd(-3,3),vy:rnd(-4,1),g:.08,dr:.98,l:rnd(80,110),m:0,t:"f",c:pick(["#ff7aa8","#DB002F","#FFF46F","#ffffff"]),r:rnd(6,9),a:rnd(0,6.28),va:rnd(-.15,.15)})}
+function launch(){rk.push({x:rnd(W*.15,W*.85),y:H+10,ty:rnd(H*.12,H*.42),vy:-rnd(9,12),c:pick(FXC)})}
+function rain(n){for(let k=0;k<n;k++){const t=Math.random()<.35?"f":"r";pts.push({x:rnd(0,W),y:rnd(-H*.4,-10),vx:rnd(-1.2,1.2),vy:rnd(1.5,3.5),g:.02,dr:.995,l:rnd(200,320),m:0,t,c:pick(FXC),r:t=="f"?rnd(6,10):rnd(5,9),a:rnd(0,6.28),va:rnd(-.2,.2),w:rnd(0,6.28)})}}
+function flower(x,y,r,a,c){fc.save();fc.translate(x,y);fc.rotate(a);fc.fillStyle=c;for(let k=0;k<5;k++){fc.rotate(1.2566);fc.beginPath();fc.ellipse(0,-r*.55,r*.36,r*.55,0,0,6.283);fc.fill()}fc.fillStyle="#FFF46F";fc.beginPath();fc.arc(0,0,r*.28,0,6.283);fc.fill();fc.restore()}
+let lastL=0;
+function tick(ts){fc.clearRect(0,0,W,H);const now=performance.now();
+if(now<fxEnd-1500&&now-lastL>380){launch();if(Math.random()<.5)launch();lastL=now}
+for(let k=rk.length-1;k>=0;k--){const r=rk[k];r.y+=r.vy;r.vy*=.985;fc.fillStyle=r.c;fc.beginPath();fc.arc(r.x,r.y,2.6,0,6.283);fc.fill();fc.fillStyle="rgba(255,244,111,.5)";fc.fillRect(r.x-1,r.y,2,14);if(r.y<=r.ty||r.vy>-2){boom(r.x,r.y);rk.splice(k,1)}}
+for(let k=pts.length-1;k>=0;k--){const q=pts[k];q.vx*=q.dr;q.vy=q.vy*q.dr+q.g;q.x+=q.vx;q.y+=q.vy;q.m++;if(q.w!==undefined){q.w+=.08;q.x+=Math.sin(q.w)*.8}if(q.a!==undefined)q.a+=q.va;
+const al=Math.max(0,1-q.m/q.l);if(al<=0||q.y>H+30){pts.splice(k,1);continue}fc.globalAlpha=q.t=="s"?al:Math.min(1,al*2.5);
+if(q.t=="s"){fc.fillStyle=q.c;fc.beginPath();fc.arc(q.x,q.y,q.r,0,6.283);fc.fill()}else if(q.t=="f")flower(q.x,q.y,q.r,q.a,q.c);else{fc.save();fc.translate(q.x,q.y);fc.rotate(q.a);fc.fillStyle=q.c;fc.fillRect(-q.r/2,-q.r/4,q.r,q.r/2*Math.abs(Math.cos(q.w||0))+1);fc.restore()}}
+fc.globalAlpha=1;if(now<fxEnd||pts.length||rk.length)requestAnimationFrame(tick);else{fxOn=false;fx.style.display="none"}}
+function celebrate(i){const P=SEG[i];document.getElementById("cgi").src="qua/"+QIMG[i]+".png";document.getElementById("cgi").alt=P.g;document.getElementById("cgn").textContent=P.g;cg.classList.add("on");
+fxSize();fx.style.display="block";fxEnd=performance.now()+5200;boom(W*.3,H*.25);boom(W*.72,H*.2);rain(90);setTimeout(()=>rain(70),1300);setTimeout(()=>rain(50),2600);try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}
+if(!fxOn){fxOn=true;requestAnimationFrame(tick)}}
+addEventListener("resize",()=>{if(fxOn)fxSize()});
+document.getElementById("cgx").onclick=()=>cg.classList.remove("on");
+document.getElementById("cgo").onclick=()=>{cg.classList.remove("on");closeW()};
+cg.addEventListener("click",e=>{if(e.target===cg)cg.classList.remove("on")});
+go.addEventListener("click",()=>QIMG.forEach(k=>{const im=new Image();im.src="qua/"+k+".png"}),{once:true});
+</script>
+</body></html>
