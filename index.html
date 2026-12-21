@@ -203,6 +203,10 @@ const O={1:{n:"Option 1: 1 lốc 4 chai, freeship",p:480000,g:560000,c:4,s:0},2:
 const MIN_CHAI=115000;
 // Vòng quay: 8 ô như mẫu cũ, 3 ô voucher thay bằng túi vải quà, 1 lốc nắp vàng, 1 lốc nắp xanh (chị chốt 10:21 ngày 21/12/2026); 10:28 xếp Delical xen kẽ quà khác. g = quà cộng vào đơn; nếu thêm lại ô voucher thì ghi v = tiền, đơn tự chặn sàn MIN_CHAI. Chỉnh tỉ lệ bằng cách đổi số ô trong SEG.
 const SEG=[{t:"MÁY SẤY\nTÓC",g:"1 máy sấy tóc",c:"#e63946"},{t:"DELICAL\nNẮP VÀNG",g:"1 chai Delical nắp vàng",c:"#2b3180"},{t:"TÚI VẢI\nQUÀ",g:"1 túi vải quà",c:"#e63946"},{t:"1 LỐC\nNẮP XANH",g:"1 lốc Delical nắp xanh (4 chai)",c:"#2b3180"},{t:"TÚI\nTOTE",g:"1 túi tote Thành An",c:"#e63946"},{t:"DELICAL\nNẮP XANH",g:"1 chai Delical nắp xanh",c:"#2b3180"},{t:"LY GIỮ\nNHIỆT",g:"1 ly giữ nhiệt",c:"#f2b705"},{t:"1 LỐC\nNẮP VÀNG",g:"1 lốc Delical nắp vàng (4 chai)",c:"#2b3180"}];
+// Khống chế vòng quay theo tồn kho quà (chị chốt 11:51 ngày 21/12/2026): tỉ lệ trúng = số quà / tổng. Thứ tự khớp SEG.
+// máy sấy 300, chai vàng 200, túi vải 500, lốc xanh 0, túi tote 100, chai xanh 50, ly 5000, lốc vàng 0.
+const STOCK=[300,200,500,0,100,50,5000,0];
+function pickGift(){const T=STOCK.reduce((x,y)=>x+y,0);let r=Math.random()*T;for(let k=0;k<STOCK.length;k++){if(STOCK[k]>0&&(r-=STOCK[k])<0)return k}return STOCK.indexOf(Math.max(...STOCK))}
 const vnd=n=>n.toLocaleString("vi-VN")+"đ";
 const cv=document.getElementById("cv"),N=SEG.length; // đĩa quay là ảnh vong-quay-dia.png, thứ tự ô theo chiều kim đồng hồ từ đỉnh, khớp SEG
 let rot=0,spun=localStorage.getItem("dlx_spun");
@@ -222,7 +226,7 @@ function openW(){quay.classList.add("on")}function closeW(){quay.classList.remov
 document.getElementById("x").onclick=closeW;res.addEventListener("click",e=>{if(e.target.id=="claim")closeW()});
 upd();if(spun===null)openW();else{show(+spun)}
 go.onclick=function(){
-go.disabled=true;const i=Math.floor(Math.random()*N);
+go.disabled=true;const i=pickGift();
 rot+=360*6+(360-i*(360/N))-rot%360;cv.style.transform="rotate("+rot+"deg)";
 setTimeout(()=>{spun=i;localStorage.setItem("dlx_spun",i);show(i);celebrate(i);go.disabled=false},5200)};
 // Gửi đơn thẳng vào sheet, không mở Zalo (chị chốt 11:28 ngày 21/12/2026).
