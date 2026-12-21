@@ -239,7 +239,7 @@ const STOCK=[300,200,500,0,100,50,5000,0];
 function pickGift(){const T=STOCK.reduce((x,y)=>x+y,0);let r=Math.random()*T;for(let k=0;k<STOCK.length;k++){if(STOCK[k]>0&&(r-=STOCK[k])<0)return k}return STOCK.indexOf(Math.max(...STOCK))}
 const vnd=n=>n.toLocaleString("vi-VN")+"đ";
 const cv=document.getElementById("cv"),N=SEG.length; // đĩa quay là ảnh vong-quay-dia.png, thứ tự ô theo chiều kim đồng hồ từ đỉnh, khớp SEG
-let rot=0,spun=localStorage.getItem("dlx_spun");
+let rot=0,spun=localStorage.getItem("dlv_spun");
 const prize=()=>spun===null?null:SEG[+spun];
 function calc(){const k=o.value,P=prize(),od=O[k],fl=MIN_CHAI*od.c,v=P&&P.v?Math.max(0,Math.min(P.v,od.p-fl)):0;return{k,od,P,v,fl,total:od.p-v+od.s}}
 function upd(){const c=calc(),vo=prize()&&prize().v;
@@ -263,29 +263,29 @@ const esc=t=>String(t).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const SENDQ=async obj=>{const body=JSON.stringify(Object.assign({time:new Date().toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"})},obj,TRK));
 for(let k=0;k<3;k++){try{await fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body});return true}catch(_){await new Promise(r=>setTimeout(r,1500))}}return false};
 async function lookupGift(ph){try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),6000);
-const r=await fetch(ORDER_ENDPOINT+"?phone="+ph,{signal:ac.signal});clearTimeout(t);const j=await r.json();return j&&j.found?String(j.gift):null}catch(_){return null}}
+const r=await fetch(ORDER_ENDPOINT+"?page=vang&phone="+ph,{signal:ac.signal});clearTimeout(t);const j=await r.json();return j&&j.found?String(j.gift):null}catch(_){return null}}
 const ln=document.getElementById("ln"),lp=document.getElementById("lp"),lerr=document.getElementById("lerr"),leadBox=document.getElementById("lead"),np=document.getElementById("np"),npi=document.getElementById("npi");
 const cleanP=v=>{v=v.replace(/[^0-9]/g,"");return /^84[0-9]{9}$/.test(v)?"0"+v.slice(2):v};
-function fillNP(){const nm=localStorage.getItem("dlx_n"),ph=localStorage.getItem("dlx_p");if(!nm||!ph)return;
+function fillNP(){const nm=localStorage.getItem("dlv_n"),ph=localStorage.getItem("dlv_p");if(!nm||!ph)return;
 n.value=nm;p.value=ph;np.style.display="none";npi.style.display="block";npi.innerHTML="Người nhận: <b>"+esc(nm)+"</b> - <b>"+esc(ph)+"</b><a href='#' id='npe'>Sửa</a>";
 document.getElementById("npe").onclick=e=>{e.preventDefault();np.style.display="block";npi.style.display="none"}}
-ln.value=localStorage.getItem("dlx_n")||"";lp.value=localStorage.getItem("dlx_p")||"";fillNP();
+ln.value=localStorage.getItem("dlv_n")||"";lp.value=localStorage.getItem("dlv_p")||"";fillNP();
 function warn(msg,el){lerr.textContent=msg;leadBox.classList.remove("shake");void leadBox.offsetWidth;leadBox.classList.add("shake");if(el)el.focus()}
 go.onclick=async function(){if(go.disabled)return;
 const nm=ln.value.trim(),ph=cleanP(lp.value);
 if(!nm)return warn("Bạn nhập họ tên để quay nhé",ln);
 if(!/^0[0-9]{9}$/.test(ph))return warn("Số điện thoại cần đủ 10 số, bắt đầu bằng 0",lp);
-lerr.textContent="";lp.value=ph;localStorage.setItem("dlx_n",nm);localStorage.setItem("dlx_p",ph);fillNP();
-go.disabled=true;let prev=localStorage.getItem("dlx_g_"+ph);
+lerr.textContent="";lp.value=ph;localStorage.setItem("dlv_n",nm);localStorage.setItem("dlv_p",ph);fillNP();
+go.disabled=true;let prev=localStorage.getItem("dlv_g_"+ph);
 if(prev===null){lerr.textContent="Đang kiểm tra số điện thoại...";const g=await lookupGift(ph);lerr.textContent="";
 if(g!==null){const k=SEG.findIndex(x=>x.g==g);if(k<0){res.style.display="block";res.innerHTML="Số điện thoại này đã quay rồi, mỗi số chỉ quay 1 lần.<br>Quà của bạn: <b>"+esc(g)+"</b>.";go.disabled=false;return}prev=String(k)}}
-if(prev!==null){const k=+prev;spun=k;localStorage.setItem("dlx_spun",k);localStorage.setItem("dlx_g_"+ph,k);
+if(prev!==null){const k=+prev;spun=k;localStorage.setItem("dlv_spun",k);localStorage.setItem("dlv_g_"+ph,k);
 cv.style.transition="none";rot=rot-rot%360+(360-k*(360/N));cv.style.transform="rotate("+rot+"deg)";void cv.offsetWidth;cv.style.transition="";
 show(k,true);go.disabled=false;return}
-const i=pickGift();localStorage.setItem("dlx_g_"+ph,i);
-SENDQ({type:"lead",option:"Chưa chọn",name:nm,phone:ph,address:"",gift:SEG[i].g,total:""});TRACK("Lead");
+const i=pickGift();localStorage.setItem("dlv_g_"+ph,i);
+SENDQ({page:"vang",type:"lead",option:"Nắp vàng - Chưa chọn",name:nm,phone:ph,address:"",gift:SEG[i].g,total:""});TRACK("Lead");
 rot+=360*6+(360-i*(360/N))-rot%360;cv.style.transform="rotate("+rot+"deg)";
-setTimeout(()=>{spun=i;localStorage.setItem("dlx_spun",i);show(i);celebrate(i);go.disabled=false},5200)};
+setTimeout(()=>{spun=i;localStorage.setItem("dlv_spun",i);show(i);celebrate(i);go.disabled=false},5200)};
 // Gửi đơn thẳng vào sheet, không mở Zalo (chị chốt 11:28 ngày 21/12/2026).
 let sending=false,done=false;const fb=f.querySelector("button");
 f.oninput=()=>{if(done){done=false;fb.disabled=false;fb.textContent="Đặt hàng ngay"}};
@@ -293,7 +293,7 @@ f.onsubmit=async e=>{e.preventDefault();if(sending||done)return;
 const c=calc(),gift=c.P?(c.P.v?c.P.g+" (trừ thực tế "+vnd(c.v)+", sàn "+vnd(MIN_CHAI)+"/chai)":c.P.g):"";
 const txt=`${c.od.n}\nQuà vòng quay: ${gift||"không"}\nTổng thanh toán: ${vnd(c.total)}\nTên: ${n.value}\nSĐT: ${p.value}\nĐịa chỉ: ${a.value}`;
 sending=true;fb.disabled=true;fb.textContent="Đang gửi đơn...";
-const ok=await SENDQ({type:"order",option:c.od.n,name:n.value.trim(),phone:cleanP(p.value),address:a.value.trim(),gift:gift,total:c.total});
+const ok=await SENDQ({page:"vang",type:"order",option:c.od.n,name:n.value.trim(),phone:cleanP(p.value),address:a.value.trim(),gift:gift,total:c.total});
 sending=false;
 if(ok){done=true;TRACK("Purchase",{value:c.total,currency:"VND"});fb.textContent="Đã gửi đơn ✓";out.className="ok";out.innerHTML="<b class='okt'>🎉 Đặt đơn thành công!</b>Cảm ơn bạn. Nhân viên CSKH sẽ gọi xác nhận đơn trong 24 giờ.\n\n"+esc(txt)}
 else{fb.disabled=false;fb.textContent="Đặt hàng ngay";out.className="err";out.textContent="Chưa gửi được đơn do mạng chập chờn. Bạn kiểm tra kết nối rồi bấm Đặt hàng ngay lần nữa nhé."}
