@@ -86,7 +86,7 @@ body{padding-bottom:76px}
 #res{display:none;margin:18px 6px 0;background:#fff;color:var(--rb);border-radius:16px;padding:14px;font-size:16px}#res b{color:var(--r)}
 .wheelbox{position:fixed;inset:0;z-index:99;overflow:auto;display:none;flex-direction:column;justify-content:center;background:#2E307B}.wheelbox.on{display:flex}
 .x{position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:36px;cursor:pointer}
-#out.ok{border:2px solid #2E9E4F;background:#EEFAF1}#out.err{border:2px solid #DB002F;background:#FFF0F2;color:#DB002F}.okt{display:block;font-size:19px;color:#1E7A3A;margin-bottom:4px}</style><style>
+#out.ok{border:2px solid #2E9E4F;background:#EEFAF1}#out.err{border:2px solid #DB002F;background:#FFF0F2;color:#DB002F}.okt{display:block;font-size:19px;color:#1E7A3A;margin-bottom:4px}.lead{width:min(92vw,400px);margin:4px auto 0}.lead+.wrap{margin-top:46px}.lead .lt2{font-weight:800;font-size:15px;opacity:1;margin:4px 0 8px}.lg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lg input{padding:11px 12px;border-color:#FFF46F;background:#fff;font-size:15px}.lead .lerr{color:#FFF46F;font-weight:800;font-size:14px;opacity:1;margin:6px 0 0}.lead .lerr:empty{display:none}.lead .lc{font-size:11.5px;opacity:.75;margin:6px 0 0}.lead.shake{animation:sh .45s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}.npi{display:none;margin:12px 0 0;background:#f4f5ff;border-radius:12px;padding:10px 12px;font-size:14.5px;color:#1b1f5c}.npi a{color:#DB002F;font-weight:800;margin-left:8px}</style><style>
 .wheelbox p.qbadge{align-self:center;display:inline-block;margin:12px auto 4px;background:#DB002F;color:#fff;font-weight:900;font-size:27px;line-height:1.2;padding:7px 24px 8px;border-radius:40px;border:3px solid #FFF46F;box-shadow:0 0 0 3px #DB002F,0 8px 18px rgba(0,0,0,.4);opacity:1;letter-spacing:.5px;text-transform:uppercase;animation:qb 1.3s ease-in-out infinite}
 @keyframes qb{50%{transform:scale(1.08);box-shadow:0 0 0 3px #DB002F,0 0 26px 6px rgba(255,244,111,.55)}}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:130;pointer-events:none;display:none}
@@ -166,6 +166,7 @@ body{padding-bottom:76px}
 <p class="note">Hình ảnh hoạt động của Thành An Group tại các bệnh viện.</p></section>
 
 <section class="wheelbox" id="quay"><button class="x" id="x" aria-label="Đóng">×</button><h2 class="wt">Vòng quay<br><span>may mắn</span></h2><p class="qbadge">100% có quà</p>
+<div class="lead" id="lead"><p class="lt2">Nhập tên và số điện thoại để quay nhận quà</p><div class="lg"><input id="ln" placeholder="Họ tên" autocomplete="name"><input id="lp" type="tel" inputmode="numeric" maxlength="16" placeholder="Số điện thoại" autocomplete="tel"></div><p class="lerr" id="lerr"></p><p class="lc">Mỗi số điện thoại quay 1 lần. Bấm quay là bạn đồng ý để Thành An gọi tư vấn, xác nhận quà qua số này.</p></div>
 <div class="wrap"><svg class="ptr" viewBox="0 0 44 58"><path d="M22 57 L3 26 A20 20 0 1 1 41 26Z" fill="#fff"/><path d="M22 50 L7 25 A16 16 0 1 1 37 25Z" fill="#DB002F"/><circle cx="22" cy="20" r="6" fill="#FFF46F"/></svg><img id="cv" src="vong-quay-dia.png" alt="Vòng quay 8 ô quà: máy sấy tóc, Delical nắp vàng, túi vải quà, 1 lốc Delical nắp xanh, túi tote, Delical nắp xanh, ly giữ nhiệt, 1 lốc Delical nắp vàng"><button class="go" id="go">QUAY<span>NGAY</span></button></div>
 <div id="res"></div></section>
 
@@ -177,9 +178,9 @@ body{padding-bottom:76px}
 </section>
 
 
-<section class="sec dk" id="dat" style="padding-top:6px"><h2>Để lại số điện thoại<br>+ địa chỉ <span>nhận ưu đãi</span></h2>
+<section class="sec dk" id="dat" style="padding-top:6px"><h2>Điền địa chỉ<br><span>nhận ưu đãi</span></h2>
 <form id="f"><label>Ưu đãi</label><select id="o"><option value="1">Option 1: 1 lốc 4 chai, giảm còn 480.000đ, freeship</option><option value="2" selected>Option 2: 2 lốc 8 chai, giảm còn 944.000đ, freeship</option><option value="3">Option 3: 1 thùng 24 chai, giảm còn 2.760.000đ, freeship</option></select><div id="sum"></div>
-<label>Họ tên</label><input id="n" required><label>Số điện thoại</label><input id="p" type="tel" required pattern="0[0-9]{9}" placeholder="0xxxxxxxxx"><label>Địa chỉ nhận hàng</label><textarea id="a" rows="2" required></textarea>
+<p class="npi" id="npi"></p><div id="np"><label>Họ tên</label><input id="n" required><label>Số điện thoại</label><input id="p" type="tel" required pattern="0[0-9]{9}" placeholder="0xxxxxxxxx"></div><label>Địa chỉ nhận hàng</label><textarea id="a" rows="2" required></textarea>
 <button class="btn" style="width:100%;text-align:center;margin-top:18px">Đặt hàng ngay</button><div id="out"></div></form>
 <p class="note"><b style="color:#FFF46F">Lưu ý:</b> khách nhập đúng thông tin, nhân viên CSKH sẽ liên hệ trong 24 giờ. Quà tặng có số lượng giới hạn.</p></section>
 
@@ -221,24 +222,47 @@ h+=d.od.s?"Phí ship: "+vnd(d.od.s)+"<br>":"Freeship<br>";
 h+="Tổng thanh toán: <b>"+vnd(d.total)+"</b>";sum.innerHTML=h}
 o.onchange=upd;
 document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{o.value=b.dataset.o;upd()});
-function show(i){const P=SEG[i];res.style.display="block";res.innerHTML="🎉 Chúc mừng! Bạn trúng <b>"+P.g+"</b>.<br>"+(P.v?"Voucher trừ vào giá ưu đãi, giá sau voucher tối thiểu 115.000đ/chai.":"Quà được cộng vào đơn khi bạn chọn ưu đãi bên dưới.")+"<br><a class='btn o' id='claim' href='#uudai' style='animation:none;margin-bottom:0'>Chọn ưu đãi ngay</a>";upd()}
+function show(i,again){const P=SEG[i];res.style.display="block";res.innerHTML=(again?"Số điện thoại này đã quay rồi, mỗi số chỉ quay 1 lần.<br>Quà của bạn: <b>"+P.g+"</b>.":"🎉 Chúc mừng! Bạn trúng <b>"+P.g+"</b>.")+"<br>"+(P.v?"Voucher trừ vào giá ưu đãi, giá sau voucher tối thiểu 115.000đ/chai.":"Quà được cộng vào đơn khi bạn chọn ưu đãi bên dưới.")+"<br><a class='btn o' id='claim' href='#uudai' style='animation:none;margin-bottom:0'>Chọn ưu đãi ngay</a>";upd()}
 function openW(){quay.classList.add("on")}function closeW(){quay.classList.remove("on")}
 document.getElementById("x").onclick=closeW;res.addEventListener("click",e=>{if(e.target.id=="claim")closeW()});
 upd();if(spun===null)openW();else{show(+spun)}
-go.onclick=function(){
-go.disabled=true;const i=pickGift();
+// Nhập tên + SĐT trước khi quay; SĐT vào sheet ngay lúc bấm quay dù không mua; mỗi SĐT quay 1 lần,
+// SĐT đã quay thì hiện lại quà cũ, không cho quay lại (chị chốt 12:29 ngày 21/12/2026).
+const esc=t=>String(t).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const SENDQ=async obj=>{const body=JSON.stringify(Object.assign({time:new Date().toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"})},obj));
+for(let k=0;k<3;k++){try{await fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body});return true}catch(_){await new Promise(r=>setTimeout(r,1500))}}return false};
+async function lookupGift(ph){try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),6000);
+const r=await fetch(ORDER_ENDPOINT+"?phone="+ph,{signal:ac.signal});clearTimeout(t);const j=await r.json();return j&&j.found?String(j.gift):null}catch(_){return null}}
+const ln=document.getElementById("ln"),lp=document.getElementById("lp"),lerr=document.getElementById("lerr"),leadBox=document.getElementById("lead"),np=document.getElementById("np"),npi=document.getElementById("npi");
+const cleanP=v=>{v=v.replace(/[^0-9]/g,"");return /^84[0-9]{9}$/.test(v)?"0"+v.slice(2):v};
+function fillNP(){const nm=localStorage.getItem("dlx_n"),ph=localStorage.getItem("dlx_p");if(!nm||!ph)return;
+n.value=nm;p.value=ph;np.style.display="none";npi.style.display="block";npi.innerHTML="Người nhận: <b>"+esc(nm)+"</b> - <b>"+esc(ph)+"</b><a href='#' id='npe'>Sửa</a>";
+document.getElementById("npe").onclick=e=>{e.preventDefault();np.style.display="block";npi.style.display="none"}}
+ln.value=localStorage.getItem("dlx_n")||"";lp.value=localStorage.getItem("dlx_p")||"";fillNP();
+function warn(msg,el){lerr.textContent=msg;leadBox.classList.remove("shake");void leadBox.offsetWidth;leadBox.classList.add("shake");if(el)el.focus()}
+go.onclick=async function(){if(go.disabled)return;
+const nm=ln.value.trim(),ph=cleanP(lp.value);
+if(!nm)return warn("Bạn nhập họ tên để quay nhé",ln);
+if(!/^0[0-9]{9}$/.test(ph))return warn("Số điện thoại cần đủ 10 số, bắt đầu bằng 0",lp);
+lerr.textContent="";lp.value=ph;localStorage.setItem("dlx_n",nm);localStorage.setItem("dlx_p",ph);fillNP();
+go.disabled=true;let prev=localStorage.getItem("dlx_g_"+ph);
+if(prev===null){lerr.textContent="Đang kiểm tra số điện thoại...";const g=await lookupGift(ph);lerr.textContent="";
+if(g!==null){const k=SEG.findIndex(x=>x.g==g);if(k<0){res.style.display="block";res.innerHTML="Số điện thoại này đã quay rồi, mỗi số chỉ quay 1 lần.<br>Quà của bạn: <b>"+esc(g)+"</b>.";go.disabled=false;return}prev=String(k)}}
+if(prev!==null){const k=+prev;spun=k;localStorage.setItem("dlx_spun",k);localStorage.setItem("dlx_g_"+ph,k);
+cv.style.transition="none";rot=rot-rot%360+(360-k*(360/N));cv.style.transform="rotate("+rot+"deg)";void cv.offsetWidth;cv.style.transition="";
+show(k,true);go.disabled=false;return}
+const i=pickGift();localStorage.setItem("dlx_g_"+ph,i);
+SENDQ({type:"lead",option:"Chưa chọn",name:nm,phone:ph,address:"",gift:SEG[i].g,total:""});
 rot+=360*6+(360-i*(360/N))-rot%360;cv.style.transform="rotate("+rot+"deg)";
 setTimeout(()=>{spun=i;localStorage.setItem("dlx_spun",i);show(i);celebrate(i);go.disabled=false},5200)};
 // Gửi đơn thẳng vào sheet, không mở Zalo (chị chốt 11:28 ngày 21/12/2026).
 let sending=false,done=false;const fb=f.querySelector("button");
-const esc=t=>String(t).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 f.oninput=()=>{if(done){done=false;fb.disabled=false;fb.textContent="Đặt hàng ngay"}};
 f.onsubmit=async e=>{e.preventDefault();if(sending||done)return;
 const c=calc(),gift=c.P?(c.P.v?c.P.g+" (trừ thực tế "+vnd(c.v)+", sàn "+vnd(MIN_CHAI)+"/chai)":c.P.g):"";
 const txt=`${c.od.n}\nQuà vòng quay: ${gift||"không"}\nTổng thanh toán: ${vnd(c.total)}\nTên: ${n.value}\nSĐT: ${p.value}\nĐịa chỉ: ${a.value}`;
-const body=JSON.stringify({time:new Date().toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"}),option:c.od.n,name:n.value,phone:p.value,address:a.value,gift:gift,total:c.total});
-sending=true;fb.disabled=true;fb.textContent="Đang gửi đơn...";let ok=false;
-for(let k=0;k<3&&!ok;k++){try{await fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body});ok=true}catch(_){await new Promise(r=>setTimeout(r,1500))}}
+sending=true;fb.disabled=true;fb.textContent="Đang gửi đơn...";
+const ok=await SENDQ({type:"order",option:c.od.n,name:n.value.trim(),phone:cleanP(p.value),address:a.value.trim(),gift:gift,total:c.total});
 sending=false;
 if(ok){done=true;fb.textContent="Đã gửi đơn ✓";out.className="ok";out.innerHTML="<b class='okt'>🎉 Đặt đơn thành công!</b>Cảm ơn bạn. Nhân viên CSKH sẽ gọi xác nhận đơn trong 24 giờ.\n\n"+esc(txt)}
 else{fb.disabled=false;fb.textContent="Đặt hàng ngay";out.className="err";out.textContent="Chưa gửi được đơn do mạng chập chờn. Bạn kiểm tra kết nối rồi bấm Đặt hàng ngay lần nữa nhé."}
