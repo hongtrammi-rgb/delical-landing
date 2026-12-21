@@ -99,6 +99,9 @@ body{padding-bottom:76px}
 .cg .gb{position:relative;width:190px;height:190px;margin:12px auto 6px;display:flex;align-items:center;justify-content:center}
 .cg .gb:before{content:"";position:absolute;inset:-14px;border-radius:50%;background:repeating-conic-gradient(#FFF46F 0 12deg,#fff 12deg 24deg);animation:sp 6s linear infinite;-webkit-mask:radial-gradient(circle,#000 45%,transparent 71%);mask:radial-gradient(circle,#000 45%,transparent 71%)}
 @keyframes sp{to{transform:rotate(360deg)}}
+.btn.rq{display:flex;align-items:center;justify-content:center;gap:10px;color:#DB002F}
+.btn.rq .mw{width:36px;height:36px;flex:none;border-radius:50%;animation:sp 2.4s linear infinite}
+.bar a.rq{display:flex;animation:p 1.6s infinite;white-space:nowrap;font-size:17px;padding:11px 14px;gap:8px}.bar a.rq .mw{width:32px;height:32px}
 .cg .gb img{position:relative;max-width:150px;max-height:170px;filter:drop-shadow(0 8px 10px rgba(0,0,40,.35));animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px) scale(1.04)}}
 .cg .cl{margin:4px 0 0;font-size:15px;font-weight:700;color:#4a4f8f}
@@ -116,7 +119,7 @@ body{padding-bottom:76px}
 <p class="lead">Thực phẩm dinh dưỡng y học, sản xuất tại Pháp. Quay vòng quay may mắn để nhận ưu đãi và quà tặng.</p>
 <div class="stage"><div class="glow"></div><div class="spec"><b>20G</b>đạm<b style="font-size:19px;margin-top:2px">7G</b>chất xơ</div>
 <img src="thung.png" class="p" style="left:-2%;width:46%;bottom:20px" alt=""><img src="chai.png" class="p" style="left:50%;transform:translateX(-50%);height:300px" alt="Delical nắp xanh"><img src="loc.png" class="p" style="right:0;height:200px;bottom:22px" alt=""></div>
-<a class="btn" href="#quay" onclick="openW()">Quay nhận quà ngay</a>
+<a class="btn rq" href="#quay" onclick="openW()"><img class="mw" src="vong-quay-nho.png" alt="" width="36" height="36">Quay nhận quà ngay</a>
 </header>
 
 <div class="trust">
@@ -195,7 +198,7 @@ body{padding-bottom:76px}
 <b>Công ty TNHH Thương mại và Dược phẩm Thành An</b><br>Hotline: 0979.406.405<br>Email: cskh@duocphamthanhan.vn<br>Website: Duocphamthanhan.vn
 <div class="dis">Thực phẩm dinh dưỡng y học. Sản phẩm không phải là thuốc, không có tác dụng thay thế thuốc chữa bệnh. Kết quả sử dụng có thể khác nhau tùy từng người.</div></footer>
 </div>
-<div class="bar"><a class="btn" href="#quay" onclick="openW()">Quay nhận quà ngay</a></div>
+<div class="bar"><a class="btn rq" href="#quay" onclick="openW()"><img class="mw" src="vong-quay-nho.png" alt="" width="36" height="36">Quay nhận quà ngay</a></div>
 <script>
 const ZALO_LINK="https://zalo.me/0979406405";
 const ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycbyij7aIQhkRa6ZLvmErTHB_x-4piy3mc4lcuBlitiILiXdPNnZcEZqwqAWjATSXHexo/exec";   // dán URL Apps Script (/exec), xem apps-script-nhan-don.gs
