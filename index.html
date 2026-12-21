@@ -228,7 +228,7 @@ setTimeout(()=>{spun=i;localStorage.setItem("dlx_spun",i);show(i);celebrate(i);g
 f.onsubmit=async e=>{e.preventDefault();
 const c=calc(),gift=c.P?(c.P.v?c.P.g+" (trừ thực tế "+vnd(c.v)+", sàn "+vnd(MIN_CHAI)+"/chai)":c.P.g):"";
 const txt=`ĐƠN DELICAL NẮP XANH\n${c.od.n}\nQuà vòng quay: ${gift||"không"}\nTổng thanh toán: ${vnd(c.total)}\nTên: ${n.value}\nSĐT: ${p.value}\nĐịa chỉ: ${a.value}`;
-if(ORDER_ENDPOINT){try{const body=JSON.stringify({time:new Date().toLocaleString("vi-VN"),option:c.od.n,name:n.value,phone:p.value,address:a.value,gift:gift,total:c.total});
+if(ORDER_ENDPOINT){try{const body=JSON.stringify({time:new Date().toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"}),option:c.od.n,name:n.value,phone:p.value,address:a.value,gift:gift,total:c.total});
 await fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body});
 out.textContent="Đã nhận đơn. Nhân viên CSKH sẽ liên hệ trong 24 giờ.\n"+txt;out.style.display="block";return}catch(_){}}
 out.textContent=txt+"\n\n(Đã sao chép. Gửi nội dung này qua Zalo để chốt đơn.)";out.style.display="block";
