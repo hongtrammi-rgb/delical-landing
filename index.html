@@ -151,7 +151,7 @@ body{padding-bottom:76px}
 <div id="res"></div></section>
 
 <section class="sec dk" id="uudai"><div class="dD" style="font-size:520px;left:-290px;top:700px">D</div><div class="dot" style="width:64px;height:64px;left:-24px;top:-18px;background:#DB002F"></div><div class="dot" style="width:30px;height:30px;left:32px;top:-4px;background:#FFF46F"></div>
-<h2>Chọn <span>ưu đãi</span><br>của bạn</h2><p class="sub">Quà vòng quay được tặng kèm khi đặt 1 trong 3 option bên dưới</p>
+<h2>Chọn <span>ưu đãi</span><br>của bạn</h2><p class="sub">Quà vòng quay được tặng kèm khi đặt 1 trong 3 option bên dưới. Voucher trừ trên giá gốc, không cộng dồn với giá giảm.</p>
 <div class="oc"><img src="offer1.png" alt="Option 1"><div class="in"><div class="pr">480.000đ<br><s>560.000đ</s><small>1 lốc 4 chai, giảm 80.000đ, freeship</small></div><a class="btn" href="#dat" data-o="1" style="margin-bottom:0">Đặt option 1</a></div></div>
 <div class="oc hot"><img src="offer2.png" alt="Option 2"><div class="in"><div class="pr">944.000đ<br><s>1.120.000đ</s><small>2 lốc 8 chai, giảm 176.000đ, freeship</small></div><a class="btn" href="#dat" data-o="2" style="margin-bottom:0">Đặt option 2</a></div></div>
 <div class="oc"><img src="offer3.png" alt="Option 3"><div class="in"><div class="pr">2.760.000đ<br><s>3.360.000đ</s><small>1 thùng 24 chai, giảm 600.000đ, freeship</small></div><a class="btn" href="#dat" data-o="3" style="margin-bottom:0">Đặt option 3</a></div></div>
@@ -179,23 +179,25 @@ body{padding-bottom:76px}
 <script>
 const ZALO_LINK="https://zalo.me/0979406405";
 const ORDER_ENDPOINT="";   // dán URL Apps Script (/exec), xem apps-script-nhan-don.gs
-const O={1:{n:"Option 1: 1 lốc 4 chai, freeship",p:480000,s:0},2:{n:"Option 2: 2 lốc 8 chai, freeship",p:944000,s:0},3:{n:"Option 3: 1 thùng 24 chai, freeship",p:2760000,s:0}};
+const O={1:{n:"Option 1: 1 lốc 4 chai, freeship",p:480000,g:560000,s:0},2:{n:"Option 2: 2 lốc 8 chai, freeship",p:944000,g:1120000,s:0},3:{n:"Option 3: 1 thùng 24 chai, freeship",p:2760000,g:3360000,s:0}};
+// Voucher không cộng dồn giảm giá option (chị chốt 21/12/2026): voucher trừ trên giá gốc g; nếu giá ưu đãi p vẫn rẻ hơn thì giữ p, không dùng voucher.
 // Vòng quay: 8 ô. g = quà cộng vào đơn, v = tiền voucher trừ vào đơn. Chỉnh tỉ lệ bằng cách đổi số ô trong SEG.
 const SEG=[{t:"MÁY SẤY\nTÓC",g:"1 máy sấy tóc",c:"#e63946"},{t:"VOUCHER\n50K",g:"Voucher 50.000đ",v:50000,c:"#2b3180"},{t:"TÚI\nTOTE",g:"1 túi tote Thành An",c:"#e63946"},{t:"DELICAL\nNẮP XANH",g:"1 chai Delical nắp xanh",c:"#2b3180"},{t:"LY GIỮ\nNHIỆT",g:"1 ly giữ nhiệt",c:"#f2b705"},{t:"VOUCHER\n100K",g:"Voucher 100.000đ",v:100000,c:"#e63946"},{t:"DELICAL\nNẮP VÀNG",g:"1 chai Delical nắp vàng",c:"#2b3180"},{t:"VOUCHER\n70K",g:"Voucher 70.000đ",v:70000,c:"#e63946"}];
 const vnd=n=>n.toLocaleString("vi-VN")+"đ";
 const cv=document.getElementById("cv"),N=SEG.length; // đĩa quay là ảnh vong-quay-dia.png, thứ tự ô theo chiều kim đồng hồ từ đỉnh, khớp SEG
 let rot=0,spun=localStorage.getItem("dlx_spun");
 const prize=()=>spun===null?null:SEG[+spun];
-function calc(){const k=o.value,P=prize(),od=O[k],v=P&&P.v&&k!="0"?Math.min(P.v,od.p):0;return{k,od,P,v,total:od.p-v+od.s}}
+function calc(){const k=o.value,P=prize(),od=O[k],v=P&&P.v?Math.min(P.v,od.g):0,useV=v>0&&od.g-v<od.p,base=useV?od.g:od.p;return{k,od,P,v,useV,base,total:base-(useV?v:0)+od.s}}
 function upd(){const c=calc(),vo=prize()&&prize().v;
 const d=calc();let h="<b>"+d.od.n+"</b><br>";
-if(d.od.p)h+="Tiền hàng: "+vnd(d.od.p)+"<br>";
-if(d.P)h+=d.P.v?"Voucher trúng: -"+vnd(d.v)+"<br>":"Quà trúng cộng thêm: <b>"+d.P.g+"</b><br>";else h+="<i>Quay vòng quay để nhận thêm quà vào đơn</i><br>";
+if(d.useV)h+="Giá gốc: "+vnd(d.od.g)+" <i>(dùng voucher thì không áp giá giảm của option)</i><br>Voucher trúng: -"+vnd(d.v)+"<br>";
+else{h+="Giá ưu đãi: "+vnd(d.od.p)+"<br>";if(d.P&&d.P.v)h+="Voucher "+vnd(d.P.v)+": <i>không áp dụng, vì giá ưu đãi đã thấp hơn giá gốc trừ voucher (không cộng dồn)</i><br>"}
+if(d.P&&!d.P.v)h+="Quà trúng cộng thêm: <b>"+d.P.g+"</b><br>";else if(!d.P)h+="<i>Quay vòng quay để nhận thêm quà vào đơn</i><br>";
 h+=d.od.s?"Phí ship: "+vnd(d.od.s)+"<br>":"Freeship<br>";
 h+="Tổng thanh toán: <b>"+vnd(d.total)+"</b>";sum.innerHTML=h}
 o.onchange=upd;
 document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{o.value=b.dataset.o;upd()});
-function show(i){const P=SEG[i];res.style.display="block";res.innerHTML="🎉 Chúc mừng! Bạn trúng <b>"+P.g+"</b>.<br>Quà được cộng vào đơn khi bạn chọn ưu đãi bên dưới.<br><a class='btn o' id='claim' href='#uudai' style='animation:none;margin-bottom:0'>Chọn ưu đãi ngay</a>";upd()}
+function show(i){const P=SEG[i];res.style.display="block";res.innerHTML="🎉 Chúc mừng! Bạn trúng <b>"+P.g+"</b>.<br>"+(P.v?"Voucher trừ trên giá gốc, không cộng dồn với giá giảm của option. Đơn tự áp mức có lợi hơn cho bạn.":"Quà được cộng vào đơn khi bạn chọn ưu đãi bên dưới.")+"<br><a class='btn o' id='claim' href='#uudai' style='animation:none;margin-bottom:0'>Chọn ưu đãi ngay</a>";upd()}
 function openW(){quay.classList.add("on")}function closeW(){quay.classList.remove("on")}
 document.getElementById("x").onclick=closeW;res.addEventListener("click",e=>{if(e.target.id=="claim")closeW()});
 upd();if(spun===null)openW();else{show(+spun)}
@@ -204,7 +206,7 @@ go.disabled=true;const i=Math.floor(Math.random()*N);
 rot+=360*6+(360-i*(360/N))-rot%360;cv.style.transform="rotate("+rot+"deg)";
 setTimeout(()=>{spun=i;localStorage.setItem("dlx_spun",i);show(i);go.disabled=false},5200)};
 f.onsubmit=async e=>{e.preventDefault();
-const c=calc(),gift=c.P?c.P.g:"";
+const c=calc(),gift=c.P?(c.P.v?c.P.g+(c.useV?" (trừ trên giá gốc "+vnd(c.od.g)+")":" (không áp dụng, giữ giá ưu đãi)"):c.P.g):"";
 const txt=`ĐƠN DELICAL NẮP XANH\n${c.od.n}\nQuà vòng quay: ${gift||"không"}\nTổng thanh toán: ${vnd(c.total)}\nTên: ${n.value}\nSĐT: ${p.value}\nĐịa chỉ: ${a.value}`;
 if(ORDER_ENDPOINT){try{const body=JSON.stringify({time:new Date().toLocaleString("vi-VN"),option:c.od.n,name:n.value,phone:p.value,address:a.value,gift:gift,total:c.total});
 await fetch(ORDER_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body});
