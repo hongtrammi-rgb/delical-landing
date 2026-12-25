@@ -208,7 +208,7 @@ if(TIKTOK_PIXEL_ID){!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]
 <div class="bar"><a class="btn rq" href="#quay" onclick="openW()"><img class="mw" src="vong-quay-nho.png" alt="" width="36" height="36">Nhận quà khi mua hàng</a></div>
 <script>
 const ZALO_LINK="https://zalo.me/0979406405";
-const ORDER_ENDPOINT="";   // TRANG ADS: dán link /exec của Apps Script MỚI (Sheet riêng), KHÔNG dùng link trang nắp xanh
+const ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycbx6vbfY7C59O9QCaemU-0_b6mu-_zQbXcqhl9YGdcpztXMKt355M1H5TTCfqsKx7tPF/exec";   // TRANG ADS: dán link /exec của Apps Script MỚI (Sheet riêng), KHÔNG dùng link trang nắp xanh
 // Nguồn khách: lấy từ link quảng cáo (utm_source, fbclid, ttclid), giữ suốt phiên trên máy
 const SRC=(()=>{try{const q=new URLSearchParams(location.search);let v=q.get("utm_source")||(q.get("ttclid")?"tiktok":q.get("fbclid")?"facebook":"");v=(v||"").toLowerCase().slice(0,40);if(v)localStorage.setItem("tad_src",v);return v||localStorage.getItem("tad_src")||"khac"}catch(_){return "khac"}})();
 const CAMP=(()=>{try{return(new URLSearchParams(location.search).get("utm_campaign")||"").slice(0,80)}catch(_){return ""}})();
