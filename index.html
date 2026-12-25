@@ -23,7 +23,7 @@
 .bx{position:relative;background:var(--y);color:var(--rb);border:3px solid var(--rb);border-radius:12px;padding:3px 14px 5px;box-shadow:0 0 0 3px var(--y)}
 .bx .bow{position:absolute;left:-20px;top:-20px;width:44px;transform:rotate(-14deg)}
 .hero .lead{margin:12px 4px 0;font-size:14px;color:#e7e9ff;text-align:left}
-.hero .lead .boido{background:#DB002F;color:#fff;font-weight:800;padding:2px 7px;line-height:1.6;white-space:nowrap;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero .lead .ln{display:block;white-space:nowrap}.hero .lead .boido{background:#DB002F;color:#fff;font-weight:800;padding:2px 7px;line-height:1.6;white-space:nowrap;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .stage{position:relative;height:330px;margin-top:6px}
 .stage .glow{position:absolute;left:8%;right:8%;bottom:4px;height:60px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.35),rgba(255,255,255,0) 70%)}
 .stage img.p{position:absolute;bottom:14px;filter:drop-shadow(0 18px 18px rgba(0,0,20,.45))}
@@ -117,7 +117,7 @@ body{padding-bottom:76px}
 <img src="seal.png" class="seal" alt="Dấu chính hãng Delical nhập khẩu Pháp">
 <h1>Delical<br>HP HC<br><span class="bx">Nắp xanh · Không đường<svg class="bow" viewBox="0 0 80 60"><path d="M40 30 C22 4 2 6 6 26 C9 40 26 38 40 30Z" fill="#DB002F"/><path d="M40 30 C58 4 78 6 74 26 C71 40 54 38 40 30Z" fill="#DB002F"/><path d="M38 31 L24 58 L33 54 L38 60 L42 33Z M42 31 L56 58 L47 54 L42 60 L38 33Z" fill="#B00026"/><circle cx="40" cy="30" r="8" fill="#F0284F"/></svg></span></h1>
 <div class="vn">Vị ngọt dịu nhẹ, dễ uống</div>
-<p class="lead">Thực phẩm dinh dưỡng y học, sản xuất tại Pháp. Quay vòng quay may mắn nhận quà Tết Delical, <span class="boido">giao tận nhà</span>.</p>
+<p class="lead"><span class="ln">Thực phẩm dinh dưỡng y học, sản xuất tại Pháp.</span> <span class="ln">Quay vòng quay may mắn nhận quà Tết Delical, <span class="boido">giao tận nhà</span>.</span></p>
 <div class="stage"><div class="glow"></div><div class="spec"><b>20G</b>đạm<b style="font-size:19px;margin-top:2px">7G</b>chất xơ</div>
 <img src="thung.png" class="p" style="left:-2%;width:46%;bottom:20px" alt=""><img src="chai.png" class="p" style="left:50%;transform:translateX(-50%);height:300px" alt="Delical nắp xanh"><img src="loc.png" class="p" style="right:0;height:200px;bottom:22px" alt=""></div>
 <a class="btn rq" href="#quay" onclick="openW()"><img class="mw" src="vong-quay-nho.png" alt="" width="36" height="36">Nhận quà Tết miễn phí</a>
@@ -264,4 +264,4 @@ document.getElementById("cgo").onclick=()=>{cg.classList.remove("on");closeW()};
 cg.addEventListener("click",e=>{if(e.target===cg)cg.classList.remove("on")});
 go.addEventListener("click",()=>QIMG.forEach(k=>{const im=new Image();im.src="qua/"+k+".png"}),{once:true});
 </script>
-</body></html>
+<script>function fitLead(){var l=document.querySelector(".hero .lead");if(!l)return;l.style.fontSize="14px";var w=l.clientWidth,m=0;l.querySelectorAll(".ln").forEach(function(x){m=Math.max(m,x.scrollWidth)});if(m>w)l.style.fontSize=Math.max(10,Math.floor(14*w/m*10)/10)+"px"}fitLead();if(document.fonts)document.fonts.ready.then(fitLead);addEventListener("resize",fitLead)</script></body></html>
