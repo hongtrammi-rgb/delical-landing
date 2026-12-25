@@ -253,6 +253,8 @@ function fillNP(){const nm=localStorage.getItem("tad_n"),ph=localStorage.getItem
 n.value=nm;p.value=ph;np.style.display="none";npi.style.display="block";npi.innerHTML="Người nhận: <b>"+esc(nm)+"</b> - <b>"+esc(ph)+"</b><a href='#' id='npe'>Sửa</a>";
 document.getElementById("npe").onclick=e=>{e.preventDefault();np.style.display="block";npi.style.display="none"}}
 ln.value=localStorage.getItem("tad_n")||"";lp.value=localStorage.getItem("tad_p")||"";fillNP();
+function daQuay(g){warn("Số điện thoại này đã quay rồi, mỗi số chỉ quay 1 lần. Quà của bạn: "+g);seeRes()}
+function seeRes(){setTimeout(()=>res.scrollIntoView({behavior:"smooth",block:"center"}),150)}
 function warn(msg,el){lerr.textContent=msg;leadBox.classList.remove("shake");void leadBox.offsetWidth;leadBox.classList.add("shake");if(el)el.focus()}
 go.onclick=async function(){if(go.disabled)return;
 const nm=ln.value.trim(),ph=cleanP(lp.value);
@@ -261,14 +263,14 @@ if(!/^0[0-9]{9}$/.test(ph))return warn("Số điện thoại cần đủ 10 số
 lerr.textContent="";lp.value=ph;localStorage.setItem("tad_n",nm);localStorage.setItem("tad_p",ph);fillNP();
 go.disabled=true;let prev=localStorage.getItem("tad_g_"+ph);
 if(prev===null){lerr.textContent="Đang kiểm tra số điện thoại...";const g=await lookupGift(ph);lerr.textContent="";
-if(g!==null){const k=SEG.findIndex(x=>x.g==g);if(k<0){res.style.display="block";res.innerHTML="Số điện thoại này đã quay rồi, mỗi số chỉ quay 1 lần.<br>Quà của bạn: <b>"+esc(g)+"</b>.";go.disabled=false;return}prev=String(k)}}
+if(g!==null){const k=SEG.findIndex(x=>x.g==g);if(k<0){res.style.display="block";res.innerHTML="Số điện thoại này đã quay rồi, mỗi số chỉ quay 1 lần.<br>Quà của bạn: <b>"+esc(g)+"</b>.";daQuay(g);go.disabled=false;return}prev=String(k)}}
 if(prev!==null){const k=+prev;spun=k;localStorage.setItem("tad_spun",k);localStorage.setItem("tad_g_"+ph,k);
 cv.style.transition="none";rot=rot-rot%360+(360-k*(360/N));cv.style.transform="rotate("+rot+"deg)";void cv.offsetWidth;cv.style.transition="";
-show(k,true);go.disabled=false;return}
+show(k,true);daQuay(SEG[k].g);go.disabled=false;return}
 const i=pickGift();localStorage.setItem("tad_g_"+ph,i);
 SENDQ({type:"lead",option:"Chưa chọn",name:nm,phone:ph,address:"",gift:SEG[i].g,total:""});
 rot+=360*6+(360-i*(360/N))-rot%360;cv.style.transform="rotate("+rot+"deg)";
-setTimeout(()=>{spun=i;localStorage.setItem("tad_spun",i);show(i);celebrate(i);go.disabled=false},5200)};
+setTimeout(()=>{spun=i;localStorage.setItem("tad_spun",i);show(i);celebrate(i);seeRes();go.disabled=false},5200)};
 // Gửi đơn thẳng vào sheet, không mở Zalo (chị chốt 11:28 ngày 21/12/2026).
 let sending=false,done=false;const fb=f.querySelector("button");
 f.oninput=()=>{if(done){done=false;fb.disabled=false;fb.textContent="Đặt hàng ngay"}};
