@@ -192,7 +192,8 @@ const ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycbyij7aIQhkRa6ZLvmE
 const SEG=[{t:"MÁY SẤY\nTÓC",g:"1 máy sấy tóc",c:"#e63946"},{t:"DELICAL\nNẮP VÀNG",g:"1 chai Delical nắp vàng",c:"#2b3180"},{t:"QUẠT\nCẦM TAY",g:"1 quạt cầm tay",c:"#e63946"},{t:"1 LỐC\nNẮP XANH",g:"1 lốc Delical nắp xanh (4 chai)",c:"#2b3180"},{t:"BAO\nLÌ XÌ",g:"1 tập bao lì xì Delical",c:"#e63946"},{t:"DELICAL\nNẮP XANH",g:"1 chai Delical nắp xanh",c:"#2b3180"},{t:"LY GIỮ\nNHIỆT",g:"1 ly giữ nhiệt",c:"#f2b705"},{t:"1 LỐC\nNẮP VÀNG",g:"1 lốc Delical nắp vàng (4 chai)",c:"#2b3180"}];
 // Khống chế vòng quay theo tồn kho quà (chị chốt 11:51 ngày 21/12/2026): tỉ lệ trúng = số quà / tổng. Thứ tự khớp SEG.
 // 25/12/2026: ô túi vải -> quạt cầm tay, ô túi tote -> bao lì xì (giữ số lượng cũ của ô). máy sấy 300, chai vàng 200, quạt 500, lốc xanh 0, lì xì 100, chai xanh 50, ly 5000, lốc vàng 0.
-const STOCK=[300,200,500,0,100,50,5000,0];
+// 10:30 ngày 25/12/2026 chị chốt số quà: máy sấy 10, chai vàng 10, quạt 2500, lốc xanh 0, lì xì 1000, chai xanh 10, ly 10, lốc vàng 0.
+const STOCK=[10,10,2500,0,1000,10,10,0];
 function pickGift(){const T=STOCK.reduce((x,y)=>x+y,0);let r=Math.random()*T;for(let k=0;k<STOCK.length;k++){if(STOCK[k]>0&&(r-=STOCK[k])<0)return k}return STOCK.indexOf(Math.max(...STOCK))}
 const vnd=n=>n.toLocaleString("vi-VN")+"đ";
 const cv=document.getElementById("cv"),N=SEG.length; // đĩa quay là ảnh vong-quay-dia.png, thứ tự ô theo chiều kim đồng hồ từ đỉnh, khớp SEG
