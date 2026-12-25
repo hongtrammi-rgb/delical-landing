@@ -23,6 +23,7 @@
 .bx{position:relative;background:var(--y);color:var(--rb);border:3px solid var(--rb);border-radius:12px;padding:3px 14px 5px;box-shadow:0 0 0 3px var(--y)}
 .bx .bow{position:absolute;left:-20px;top:-20px;width:44px;transform:rotate(-14deg)}
 .hero .lead{margin:12px 4px 0;font-size:14px;color:#e7e9ff;text-align:left}
+.hero .lead .boido{background:#DB002F;color:#fff;font-weight:800;padding:2px 7px;line-height:1.6;white-space:nowrap;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .stage{position:relative;height:330px;margin-top:6px}
 .stage .glow{position:absolute;left:8%;right:8%;bottom:4px;height:60px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.35),rgba(255,255,255,0) 70%)}
 .stage img.p{position:absolute;bottom:14px;filter:drop-shadow(0 18px 18px rgba(0,0,20,.45))}
@@ -116,10 +117,10 @@ body{padding-bottom:76px}
 <img src="seal.png" class="seal" alt="Dấu chính hãng Delical nhập khẩu Pháp">
 <h1>Delical<br>HP HC<br><span class="bx">Nắp xanh · Không đường<svg class="bow" viewBox="0 0 80 60"><path d="M40 30 C22 4 2 6 6 26 C9 40 26 38 40 30Z" fill="#DB002F"/><path d="M40 30 C58 4 78 6 74 26 C71 40 54 38 40 30Z" fill="#DB002F"/><path d="M38 31 L24 58 L33 54 L38 60 L42 33Z M42 31 L56 58 L47 54 L42 60 L38 33Z" fill="#B00026"/><circle cx="40" cy="30" r="8" fill="#F0284F"/></svg></span></h1>
 <div class="vn">Vị ngọt dịu nhẹ, dễ uống</div>
-<p class="lead">Thực phẩm dinh dưỡng y học, sản xuất tại Pháp. Quay vòng quay may mắn nhận quà Tết Delical, giao tận nhà.</p>
+<p class="lead">Thực phẩm dinh dưỡng y học, sản xuất tại Pháp. Quay vòng quay may mắn nhận quà Tết Delical, <span class="boido">giao tận nhà</span>.</p>
 <div class="stage"><div class="glow"></div><div class="spec"><b>20G</b>đạm<b style="font-size:19px;margin-top:2px">7G</b>chất xơ</div>
 <img src="thung.png" class="p" style="left:-2%;width:46%;bottom:20px" alt=""><img src="chai.png" class="p" style="left:50%;transform:translateX(-50%);height:300px" alt="Delical nắp xanh"><img src="loc.png" class="p" style="right:0;height:200px;bottom:22px" alt=""></div>
-<a class="btn rq" href="#quay" onclick="openW()"><img class="mw" src="vong-quay-nho.png" alt="" width="36" height="36">Nhận quà khi mua hàng</a>
+<a class="btn rq" href="#quay" onclick="openW()"><img class="mw" src="vong-quay-nho.png" alt="" width="36" height="36">Nhận quà Tết miễn phí</a>
 </header>
 
 <div class="trust">
@@ -184,9 +185,9 @@ body{padding-bottom:76px}
 <b>Công ty TNHH Thương mại và Dược phẩm Thành An</b><br>Hotline: 0979.406.405<br>Email: cskh@duocphamthanhan.vn<br>Website: Duocphamthanhan.vn
 <div class="dis">Thực phẩm dinh dưỡng y học. Sản phẩm không phải là thuốc, không có tác dụng thay thế thuốc chữa bệnh. Kết quả sử dụng có thể khác nhau tùy từng người.</div></footer>
 </div>
-<div class="bar"><a class="btn rq" href="#quay" onclick="openW()"><img class="mw" src="vong-quay-nho.png" alt="" width="36" height="36">Nhận quà khi mua hàng</a></div>
+<div class="bar"><a class="btn rq" href="#quay" onclick="openW()"><img class="mw" src="vong-quay-nho.png" alt="" width="36" height="36">Nhận quà Tết miễn phí</a></div>
 <script>
-const ZALO_LINK="https://zalo.me/0979406405";
+const ZALO_LINK="https://zaloapp.com/qr/p/1fir5gmt2b9io";
 const ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycbyij7aIQhkRa6ZLvmErTHB_x-4piy3mc4lcuBlitiILiXdPNnZcEZqwqAWjATSXHexo/exec";   // dán URL Apps Script (/exec), xem apps-script-nhan-don.gs
 // Vòng quay: 8 ô như mẫu cũ, 3 ô voucher thay bằng túi vải quà, 1 lốc nắp vàng, 1 lốc nắp xanh (chị chốt 10:21 ngày 21/12/2026); 10:28 xếp Delical xen kẽ quà khác. g = quà cộng vào đơn; nếu thêm lại ô voucher thì ghi v = tiền, đơn tự chặn sàn MIN_CHAI. Chỉnh tỉ lệ bằng cách đổi số ô trong SEG.
 const SEG=[{t:"MÁY SẤY\nTÓC",g:"1 máy sấy tóc",c:"#e63946"},{t:"DELICAL\nNẮP VÀNG",g:"1 chai Delical nắp vàng",c:"#2b3180"},{t:"QUẠT\nCẦM TAY",g:"1 quạt cầm tay",c:"#e63946"},{t:"1 LỐC\nNẮP XANH",g:"1 lốc Delical nắp xanh (4 chai)",c:"#2b3180"},{t:"BAO\nLÌ XÌ",g:"1 tập bao lì xì Delical",c:"#e63946"},{t:"DELICAL\nNẮP XANH",g:"1 chai Delical nắp xanh",c:"#2b3180"},{t:"LY GIỮ\nNHIỆT",g:"1 ly giữ nhiệt",c:"#f2b705"},{t:"1 LỐC\nNẮP VÀNG",g:"1 lốc Delical nắp vàng (4 chai)",c:"#2b3180"}];
@@ -232,7 +233,7 @@ setTimeout(()=>{spun=i;localStorage.setItem("dlx_spun",i);show(i);celebrate(i);g
 </script><canvas id="fx"></canvas>
 <div class="cg" id="cg" role="dialog" aria-modal="true"><div class="cd"><button class="cx" id="cgx" aria-label="Đóng">×</button>
 <p class="ch">Chúc mừng bạn!</p><div class="gb"><img id="cgi" alt=""></div><p class="cl">Bạn đã trúng</p><p class="cn" id="cgn"></p><p class="cs">Nhân viên CSKH sẽ gọi xác nhận và giao quà tận nhà cho bạn.</p>
-<a class="btn o" id="cgo" href="https://zalo.me/0979406405" target="_blank" rel="noopener" style="margin:14px auto 0">Xem thêm về Delical</a></div></div>
+<a class="btn o" id="cgo" href="https://zaloapp.com/qr/p/1fir5gmt2b9io" target="_blank" rel="noopener" style="margin:14px auto 0">Xem thêm về Delical</a></div></div>
 <script>
 // Hiệu ứng trúng quà: pháo hoa + tung hoa, giấy màu và popup ảnh quà (chị yêu cầu 10:50 ngày 21/12/2026). Thứ tự ảnh khớp SEG.
 const QIMG=["may-say","chai-vang","quat","loc-xanh","li-xi","chai-xanh","ly","loc-vang"];
