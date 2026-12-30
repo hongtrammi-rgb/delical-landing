@@ -266,6 +266,12 @@ if(await confirmSaved(pl))return true;
 const r2=await postOrder(pl);if(r2.ok)return true;
 return await confirmSaved(pl)}
 const np=document.getElementById("np"),npi=document.getElementById("npi");
+// Tra trước SĐT ngay khi khách nhập đủ số hợp lệ (lúc họ còn điền địa chỉ). Bấm đặt hàng thì dùng kết quả này; đổi số thì tra lại theo số mới.
+let pre=null;
+function prefetchPhone(){const ph=cleanP(p.value);if(!/^0[0-9]{9}$/.test(ph)){return}
+if(pre&&pre.ph===ph&&Date.now()-pre.ts<5*60*1000)return;
+const o={ph:ph,ts:Date.now(),done:false,r:null};o.pr=lookupPhone(ph).then(r=>{o.r=r;o.done=true;return r});pre=o}
+p.addEventListener("input",prefetchPhone);p.addEventListener("change",prefetchPhone);
 const cleanP=v=>{v=String(v).replace(/[^0-9]/g,"");if(/^0084[0-9]{9}$/.test(v))v=v.slice(4);if(/^84[0-9]{9}$/.test(v))return "0"+v.slice(2);return v};
 function fillNP(){const nm=localStorage.getItem("tad_n"),ph=localStorage.getItem("tad_p");if(!nm||!ph)return;
 n.value=nm;p.value=ph;np.style.display="none";npi.style.display="block";npi.innerHTML="Người nhận: <b>"+esc(nm)+"</b> - <b>"+esc(ph)+"</b><a href='#' id='npe'>Sửa</a>";
@@ -277,7 +283,7 @@ function turnTo(k,fast){cv.style.transition="none";rot=rot-rot%360+(360-k*(360/N
 function rememberSpin(ph,k){spun=k;try{localStorage.setItem("tad_spun",k);localStorage.setItem("tad_g_"+ph,k)}catch(_){}upd()}
 function okHtml(pl,note){return "<b class='okt'>🎉 Đặt đơn thành công!</b>Cảm ơn bạn. Nhân viên CSKH sẽ gọi xác nhận đơn trong 24 giờ.\n\n"+esc(pl.option+"\nQuà vòng quay: "+pl.gift+"\nTổng thanh toán: "+vnd(pl.total)+"\nTên: "+pl.name+"\nSĐT: "+pl.phone+"\nĐịa chỉ: "+pl.address)+(note?"\n\n"+esc(note):"")}
 // Đơn chưa xác nhận lưu (mất mạng, tải lại giữa chừng): lần mở trang sau tự gửi lại đúng đơn đó (cùng thời gian nên máy chủ không tạo dòng trùng).
-async function resumePending(){const pl=jget("tad_pend");if(!pl)return;if(await saveOrder(pl)){localStorage.removeItem("tad_pend");if(pl._k!=null)rememberSpin(pl.phone,pl._k);delete pl._k;delete pl._spin;delete pl._note;jset("tad_last",{phone:pl.phone,option:pl.option,time:pl.time,ts:Date.now(),pl});fireOrder(pl);done=true;msg("ok",okHtml(pl,"Đơn trước đó đã được ghi nhận."))}}
+async function resumePending(){const pl=jget("tad_pend");if(!pl)return;if(await saveOrder(pl)){localStorage.removeItem("tad_pend");if(pl._k!=null)rememberSpin(pl.phone,pl._k);delete pl._k;delete pl._spin;delete pl._note;delete pl._on;delete pl._oa;jset("tad_last",{phone:pl.phone,option:pl.option,time:pl.time,ts:Date.now(),pl});fireOrder(pl);done=true;msg("ok",okHtml(pl,"Đơn trước đó đã được ghi nhận."))}}
 let sending=false,done=false;const fb=f.querySelector("button");
 f.oninput=()=>{if(done){done=false;fb.disabled=false;fb.textContent="Đặt hàng và quay quà"}};
 f.onsubmit=async e=>{e.preventDefault();if(sending||done)return;
@@ -285,6 +291,9 @@ const c=calc();if(!c.od){msg("err","Bạn chọn 1 gói ưu đãi trước nhé.
 const T0=performance.now();const ph=cleanP(p.value),nm=n.value.trim(),ad=a.value.trim();
 if(!nm||!ad){msg("err","Bạn nhập đủ họ tên và địa chỉ nhận hàng nhé.");return}
 if(!/^0[0-9]{9}$/.test(ph)){np.style.display="block";npi.style.display="none";msg("err","Số điện thoại cần đủ 10 số, bắt đầu bằng 0 (nhập +84 hoặc 84 cũng được).");p.focus();return}
+{const lt=jget("tad_last");
+if(lt&&lt.pl&&lt.phone===ph&&lt.option===c.od.n&&Date.now()-lt.ts<10*60*1000&&(String(lt.pl.name||"").trim()!==nm||String(lt.pl.address||"").trim()!==ad)){
+ msg("ok","Đơn của bạn đã được lưu với địa chỉ: <b>"+esc(lt.pl.address||"")+"</b>. Nếu cần đổi, bạn báo nhân viên khi nhận cuộc gọi xác nhận nhé.");return}}
 sending=true;fb.disabled=true;fb.textContent="Đang kiểm tra số điện thoại...";out.style.display="none";
 try{localStorage.setItem("tad_n",nm);localStorage.setItem("tad_p",ph)}catch(_){}
 // Cùng SĐT + cùng gói bấm lại hoặc tải lại: dùng lại đúng đơn cũ (cùng thời gian, cùng quà) để không tạo đơn và sự kiện thứ hai.
@@ -292,19 +301,27 @@ let pl=jget("tad_pend"),last=jget("tad_last"),isNew=true;
 if(pl&&!(pl.phone===ph&&pl.option===c.od.n))pl=null;
 if(!pl&&last&&last.phone===ph&&last.option===c.od.n&&Date.now()-last.ts<10*60*1000){pl=last.pl;isNew=false}
 let spin=-1,note="";
-if(pl&&isNew){/* đơn dở dang đã có quà */}else if(!pl){
-const r=await lookupPhone(ph);let gift,k;
+let edited=false;
+if(pl&&isNew){/* đơn dở dang đã có quà */
+ if(pl.name!==nm||pl.address!==ad){if(pl._on===undefined){pl._on=pl.name;pl._oa=pl.address}pl.name=nm;pl.address=ad;edited=true;jset("tad_pend",pl)}}else if(!pl){
+let r;if(pre&&pre.ph===ph&&Date.now()-pre.ts<5*60*1000){r=await pre.pr;if(r.s==="error")r=await lookupPhone(ph)}else r=await lookupPhone(ph);
+let gift,k;
 if(r.s==="found"){gift=r.gift;k=SEG.findIndex(x=>x.g==gift)}
 else{const lg=localStorage.getItem("tad_g_"+ph),dv=localStorage.getItem("tad_spun");
  if(lg!==null){k=+lg}else if(dv!==null){k=+dv}
  else if(r.s==="new"){k=pickGift();spin=k}
  if(k!==undefined)gift=SEG[k].g;
  else{gift="Chờ xác nhận";note="Chưa kiểm tra được số điện thoại do mạng. Đơn vẫn được ghi nhận, nhân viên sẽ xác nhận quà khi gọi cho bạn."}}
-pl={type:"order",time:nowVN(),option:c.od.n,name:nm,phone:ph,address:ad,gift:gift,total:c.total,src:SRC,camp:CAMP,_k:k===undefined||k<0?null:k,_spin:spin>=0,_note:note};
+pl={type:"order",time:nowVN(),option:c.od.n,name:nm,phone:ph,address:ad,gift:gift,total:c.total,src:SRC,camp:CAMP,_on:nm,_oa:ad,_k:k===undefined||k<0?null:k,_spin:spin>=0,_note:note};
 jset("tad_pend",pl)}
 fb.textContent="Đang lưu đơn, vui lòng không tắt trang";msg("ok","<b>Đang lưu đơn, vui lòng không tắt trang.</b>");
-const body=Object.assign({},pl);delete body._k;delete body._spin;delete body._note;
-const ok=await saveOrder(body);
+const body=Object.assign({},pl);delete body._k;delete body._spin;delete body._note;delete body._on;delete body._oa;
+let ok;
+if(edited){// đơn dở dang đã sửa tên/địa chỉ: hỏi trước xem đơn cũ (cùng giờ) đã lưu chưa
+ const rs=await lookupPhone(ph,pl.time);
+ if(rs.saved){body.name=pl._on;body.address=pl._oa;note="Đơn của bạn đã được lưu với địa chỉ: "+pl._oa+". Nếu cần đổi, bạn báo nhân viên khi nhận cuộc gọi xác nhận nhé.";ok=true}
+ else ok=await saveOrder(body)}
+else ok=await saveOrder(body);
 if(!ok){sending=false;fb.disabled=false;fb.textContent="Đặt hàng và quay quà";msg("err","Chưa xác nhận được đơn đã lưu do mạng chập chờn. Đơn của bạn được giữ lại trên máy và sẽ tự gửi lại, bạn bấm Đặt hàng và quay quà lần nữa khi có mạng (không bị trùng đơn).");return}
 // Đơn đã lưu: ghi nhớ, bắn sự kiện 1 lần, rồi mới quay (nếu là số mới).
 localStorage.removeItem("tad_pend");jset("tad_last",{phone:ph,option:pl.option,time:pl.time,ts:Date.now(),pl:body});
@@ -314,8 +331,8 @@ const k=pl._k;
 if(pl._spin&&k!==null){fb.disabled=true;turnTo(0);openW();res.style.display="none";await sleep(500);
  {const dt=((performance.now()-T0)/1000).toFixed(2);window.__tg={tu_bam_den_quay_giay:+dt};console.log("[ĐO] từ lúc bấm đặt hàng đến lúc vòng quay chạy:",dt,"giây");try{localStorage.setItem("tad_do",dt)}catch(_){}}
  rot+=360*6+(360-k*(360/N))-rot%360;cv.style.transform="rotate("+rot+"deg)";
- setTimeout(()=>{rememberSpin(ph,k);show(k);celebrate(k);msg("ok",okHtml(body,pl._note));fb.disabled=false},5200)}
-else{if(k!==null&&k>=0){rememberSpin(ph,k);turnTo(k);show(k,true);openW();note=(pl._note||"")+"Số điện thoại hoặc máy này đã quay rồi nên giữ quà cũ, không quay lại."}else note=pl._note||"";
+ setTimeout(()=>{rememberSpin(ph,k);show(k);celebrate(k);msg("ok",okHtml(body,(pl._note||"")+(edited&&note?note:"")));fb.disabled=false},5200)}
+else{if(k!==null&&k>=0){rememberSpin(ph,k);turnTo(k);show(k,true);openW();note=(pl._note||"")+(edited&&note?note+" ":"")+"Số điện thoại hoặc máy này đã quay rồi nên giữ quà cũ, không quay lại."}else note=(pl._note||"")+(edited&&note?note:"");
  msg("ok",okHtml(body,note));fb.disabled=false}};
 resumePending();
 </script><canvas id="fx"></canvas>
