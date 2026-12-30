@@ -276,7 +276,7 @@ const cleanP=v=>{v=String(v).replace(/[^0-9]/g,"");if(/^0084[0-9]{9}$/.test(v))v
 function fillNP(){const nm=localStorage.getItem("tad_n"),ph=localStorage.getItem("tad_p");if(!nm||!ph)return;
 n.value=nm;p.value=ph;np.style.display="none";npi.style.display="block";npi.innerHTML="Người nhận: <b>"+esc(nm)+"</b> - <b>"+esc(ph)+"</b><a href='#' id='npe'>Sửa</a>";
 document.getElementById("npe").onclick=e=>{e.preventDefault();np.style.display="block";npi.style.display="none"}}
-fillNP();
+fillNP();prefetchPhone();
 const jget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}},jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
 function msg(cls,html){out.className=cls;out.innerHTML=html;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"center"})}
 function turnTo(k,fast){cv.style.transition="none";rot=rot-rot%360+(360-k*(360/N));cv.style.transform="rotate("+rot+"deg)";void cv.offsetWidth;cv.style.transition=""}
