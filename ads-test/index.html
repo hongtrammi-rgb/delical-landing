@@ -107,9 +107,9 @@ body{padding-bottom:76px}
 .cg .cl{margin:4px 0 0;font-size:15px;font-weight:700;color:#4a4f8f}
 .cg .cn{margin:2px 0 8px;font-size:24px;font-weight:900;line-height:1.2;color:#000577;text-transform:uppercase}
 .cg .cs{margin:0 0 4px;font-size:13.5px;color:#4a4f8f}
-</style><style>.hero .qk{margin:8px 0 0;text-align:center;font-weight:800;font-size:14px;color:#FFF46F}.go{pointer-events:none}.btn.rq{white-space:normal;line-height:1.15;font-size:clamp(14px,4.4vw,18px);padding:13px 16px}.bar a.rq{font-size:clamp(13px,4vw,16px);padding:9px 12px}</style><!-- MÃ ĐO ADS: điền ID rồi mới chạy; để trống thì không tải gì -->
+</style><style>.hero .qk{margin:8px 0 0;text-align:center;font-weight:800;font-size:14px;color:#FFF46F}.go{pointer-events:none}.go.cho{pointer-events:auto;animation:gb .9s ease-in-out infinite}@keyframes gb{50%{transform:translate(-50%,-50%) scale(1.14);box-shadow:0 0 0 7px rgba(255,244,111,.6),0 4px 10px rgba(0,0,0,.4)}}#moi{display:none;font-weight:800;font-size:16px;line-height:1.4;opacity:1;margin:12px 0 18px}#moi.on{display:block}.btn.rq{white-space:normal;line-height:1.15;font-size:clamp(14px,4.4vw,18px);padding:13px 16px}.bar a.rq{font-size:clamp(13px,4vw,16px);padding:9px 12px}</style><!-- MÃ ĐO ADS: điền ID rồi mới chạy; để trống thì không tải gì -->
 <script>
-const META_PIXEL_ID="";   // BẢN THỬ: để trống. Dán ID Pixel THỬ khi chạy Test Events. Bản thật dùng 1188581054032110
+const META_PIXEL_ID="";   // BẢN THỬ: để trống
 const TIKTOK_PIXEL_ID=""; // ID TikTok Pixel (TikTok Ads Manager > Sự kiện)
 if(META_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',META_PIXEL_ID);fbq('track','PageView');}
 if(TIKTOK_PIXEL_ID){!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=d.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(TIKTOK_PIXEL_ID);ttq.page();}(window,document,"ttq");}
@@ -190,6 +190,7 @@ if(TIKTOK_PIXEL_ID){!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]
 <p class="note">Hình ảnh hoạt động của Thành An Group tại các bệnh viện.</p></section>
 
 <section class="wheelbox" id="quay"><button class="x" id="x" aria-label="Đóng">×</button><h2 class="wt">Vòng quay<br><span>may mắn</span></h2><p class="qbadge">Quà của bạn</p>
+<p id="moi">Đơn của bạn đã được lưu.<br>Bấm QUAY NGAY để quay nhận quà!</p>
 <div class="wrap"><svg class="ptr" viewBox="0 0 44 58"><path d="M22 57 L3 26 A20 20 0 1 1 41 26Z" fill="#fff"/><path d="M22 50 L7 25 A16 16 0 1 1 37 25Z" fill="#DB002F"/><circle cx="22" cy="20" r="6" fill="#FFF46F"/></svg><img id="cv" src="../ads/vong-quay-dia.png" alt="Vòng quay 8 ô quà: máy sấy tóc, Delical nắp vàng, túi vải quà, 1 lốc Delical nắp xanh, túi tote, Delical nắp xanh, ly giữ nhiệt, 1 lốc Delical nắp vàng"><button class="go" id="go">QUAY<span>NGAY</span></button></div>
 <div id="res"></div></section>
 
@@ -288,7 +289,7 @@ let sending=false,done=false;const fb=f.querySelector("button");
 f.oninput=()=>{if(done){done=false;fb.disabled=false;fb.textContent="Đặt hàng và quay quà"}};
 f.onsubmit=async e=>{e.preventDefault();if(sending||done)return;
 const c=calc();if(!c.od){msg("err","Bạn chọn 1 gói ưu đãi trước nhé.");o.focus();return}
-const T0=performance.now();const ph=cleanP(p.value),nm=n.value.trim(),ad=a.value.trim();
+const ph=cleanP(p.value),nm=n.value.trim(),ad=a.value.trim();
 if(!nm||!ad){msg("err","Bạn nhập đủ họ tên và địa chỉ nhận hàng nhé.");return}
 if(!/^0[0-9]{9}$/.test(ph)){np.style.display="block";npi.style.display="none";msg("err","Số điện thoại cần đủ 10 số, bắt đầu bằng 0 (nhập +84 hoặc 84 cũng được).");p.focus();return}
 {const lt=jget("tad_last");
@@ -328,8 +329,12 @@ localStorage.removeItem("tad_pend");jset("tad_last",{phone:ph,option:pl.option,t
 fireOrder(body);
 sending=false;done=true;fb.textContent="Đã gửi đơn ✓";
 const k=pl._k;
-if(pl._spin&&k!==null){fb.disabled=true;turnTo(0);openW();res.style.display="none";await sleep(500);
- {const dt=((performance.now()-T0)/1000).toFixed(2);window.__tg={tu_bam_den_quay_giay:+dt};console.log("[ĐO] từ lúc bấm đặt hàng đến lúc vòng quay chạy:",dt,"giây");try{localStorage.setItem("tad_do",dt)}catch(_){}}
+if(pl._spin&&k!==null){fb.disabled=true;turnTo(0);res.style.display="none";
+ try{localStorage.setItem("tad_spun",k);localStorage.setItem("tad_g_"+ph,k)}catch(_){} // nhớ quà ngay, khách tải lại trang cũng không được quay lần hai
+ msg("ok","<b>Đơn của bạn đã được lưu, còn 1 lượt quay nhận quà.</b><a class='btn o' id='molai' href='#quay' style='margin-bottom:0'>Quay nhận quà</a>");
+ document.getElementById("molai").onclick=e=>{e.preventDefault();openW()};openW(); // khách lỡ đóng vòng quay thì mở lại bằng nút này
+ const moi=document.getElementById("moi");moi.classList.add("on");go.classList.add("cho");
+ await new Promise(r=>{go.onclick=r});go.onclick=null;go.classList.remove("cho");moi.style.visibility="hidden"; // chờ khách tự bấm QUAY NGAY
  rot+=360*6+(360-k*(360/N))-rot%360;cv.style.transform="rotate("+rot+"deg)";
  setTimeout(()=>{rememberSpin(ph,k);show(k);celebrate(k);msg("ok",okHtml(body,(pl._note||"")+(edited&&note?note:"")));fb.disabled=false},5200)}
 else{if(k!==null&&k>=0){rememberSpin(ph,k);turnTo(k);show(k,true);openW();note=(pl._note||"")+(edited&&note?note+" ":"")+"Số điện thoại hoặc máy này đã quay rồi nên giữ quà cũ, không quay lại."}else note=(pl._note||"")+(edited&&note?note:"");
